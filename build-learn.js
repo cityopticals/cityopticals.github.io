@@ -119,6 +119,37 @@ const ARTICLES = [
   ]
 },
 {
+  slug: 'crizal-range-explained',
+  cat: 'Coatings', read: 4, deck: 'crizal',
+  title: 'The Crizal range explained: which one should you buy?',
+  dek: 'There is no single "Crizal". There are several, each tuned for a different job. Here is how to pick the right one without being upsold.',
+  body: [
+    p(`Crizal, made by Essilor, is the most widely worn anti-reflective coating in the world. When someone says "put a Crizal on it", that is a bit like saying "get a car". There is a range, and the right choice depends entirely on how you use your eyes.`),
+    p(`Here is the honest breakdown of the coatings we fit, and who each one actually suits.`),
+    h2('Crizal Sapphire HR — the flagship'),
+    p(`Sapphire's advantage is that it reduces reflections arriving from multiple angles, not just straight on. In practice that means fewer distracting reflections on video calls, under office lighting, and in photographs. If you want the best all-round clarity and your budget allows, this is the one.`),
+    h2('Crizal Drive — for night driving'),
+    p(`Drive is tuned specifically to cut the halo and starburst that modern LED and xenon headlights throw at you after dark. If your main complaint is that oncoming traffic and streetlights feel harsh at night, this is designed for exactly that problem.`),
+    call('If you drive after dark more than occasionally, start the conversation with Crizal Drive.', 'Our most common recommendation'),
+    h2('Crizal Prevencia — selective blue filtering'),
+    p(`Prevencia filters part of the blue-violet band while keeping colour rendering natural, with no yellow cast on your face in photos. It suits heavy screen users and students. If you are on screens under a few hours a day, read our honest take on blue light first before spending on it.`),
+    h2('Crizal Rock — for the rough handlers'),
+    p(`Rock is built around scratch and abrasion resistance. If you tend to toss your glasses in a bag, clean them on your shirt, or are simply hard on them, the extra durability pays for itself in lens life.`),
+    h2('Crizal Easy Pro — the honest entry point'),
+    p(`Easy Pro delivers genuine anti-reflective performance at the friendliest price in the range. It is not the flagship, but it is dramatically better than a bare lens. If budget is tight, this is a smart, honest choice rather than a compromise.`),
+    quote('The gap between no coating and any coating is bigger than the gap between the five Crizals.'),
+    h2('The E-SPF rating'),
+    p(`One thing that sets the Crizal range apart is E-SPF, Essilor's Eye-Sun Protection Factor. Unlike a simple front-facing UV number, E-SPF accounts for ultraviolet reflecting off the back surface of the lens into your eye, which is a real and usually ignored exposure route. It is the reason a good anti-reflective coating doubles as UV protection.`),
+    h2('Crizal or ZEISS?'),
+    p(`We fit both houses, and for most prescriptions either flagship serves you well. The meaningful decision is not Crizal versus ZEISS, it is coated versus uncoated. Come in and we will show you both under the shop lights, on your actual chosen frame, before you decide.`)
+  ],
+  faq: [
+    { q: 'Is Crizal worth the extra cost over a basic coating?', a: 'For clarity, durability and UV protection, yes for most wearers. If budget is the constraint, Crizal Easy Pro or a mid-tier coating still beats a bare lens by a wide margin.' },
+    { q: 'Can I add Crizal to my current lenses?', a: 'No. Coatings are applied during manufacture in a vacuum chamber, so it means new lenses.' },
+    { q: 'Which Crizal is best for night driving?', a: 'Crizal Drive is tuned specifically to reduce headlight glare and halos from LED and xenon lights.' }
+  ]
+},
+{
   slug: 'progressive-vs-bifocal-lenses',
   cat: 'Lens Science', read: 5, deck: 'designs',
   title: 'Single vision, bifocal or progressive: an honest comparison',

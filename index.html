@@ -232,6 +232,30 @@ footer a.fl:hover{color:var(--cyan);transform:translateX(4px)}
 .fab{position:fixed;right:24px;bottom:24px;z-index:80;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#03240f;box-shadow:0 12px 34px rgba(37,211,102,.45);transition:.3s;animation:fpulse 2.6s infinite}
 .fab:hover{transform:scale(1.1) rotate(6deg)}
 @keyframes fpulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 0 0 20px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+/* ============ COATING HOUSES ============ */
+.houses{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:50px}
+@media(max-width:860px){.houses{grid-template-columns:1fr}}
+.house{border:1px solid var(--line2);border-radius:24px;padding:38px 34px;background:linear-gradient(160deg,var(--panel),var(--deep));position:relative;overflow:hidden;transition:.4s var(--ease)}
+.house::before{content:"";position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;border:1px solid;opacity:.16}
+.house.z::before{border-color:var(--cyan)}
+.house.c::before{border-color:var(--gold)}
+.house:hover{transform:translateY(-6px);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.house .origin{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+.house h3{font-family:var(--serif);font-weight:500;font-size:2rem;margin:8px 0 4px;letter-spacing:-.01em}
+.house.z h3{color:var(--cyan)}.house.c h3{color:var(--gold)}
+.house .strap{color:var(--mist);font-size:.95rem;font-weight:300;padding-bottom:22px;border-bottom:1px dashed var(--line);margin-bottom:22px}
+.house ul{list-style:none}
+.house li{padding:11px 0;border-bottom:1px solid rgba(140,170,220,.07);font-size:.94rem;font-weight:300;color:var(--mist)}
+.house li:last-child{border-bottom:0}
+.house li b{display:block;color:var(--ice);font-weight:600;font-size:1rem;margin-bottom:2px}
+.house .known{margin-top:24px;padding:16px 18px;border-radius:14px;font-size:.88rem;color:var(--ice);font-weight:300}
+.house.z .known{background:rgba(94,234,212,.07);border:1px solid rgba(94,234,212,.2)}
+.house.c .known{background:rgba(232,192,122,.07);border:1px solid rgba(232,192,122,.22)}
+.verdict{margin-top:26px;border:1px solid var(--line2);border-radius:20px;padding:30px 34px;background:rgba(14,22,38,.5);display:flex;gap:22px;align-items:flex-start}
+@media(max-width:700px){.verdict{flex-direction:column;gap:14px}}
+.verdict .vi{width:46px;height:46px;flex:0 0 46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--gold));color:#05070d}
+.verdict h4{font-size:1.05rem;margin-bottom:6px}
+.verdict p{color:var(--mist);font-weight:300;font-size:.96rem}
 /* ============ LENS DESIGNS ============ */
 .seg{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 30px}
 .seg button{padding:13px 26px;border-radius:99px;border:1px solid var(--line-2);background:transparent;color:var(--mist);font-weight:600;font-size:.95rem;transition:.3s}
@@ -295,6 +319,7 @@ footer a.fl:hover{color:var(--cyan);transform:translateX(4px)}
   </a>
   <div class="nav-l">
     <a href="#anatomy">Lens Science</a>
+    <a href="#houses">Coatings</a>
     <a href="#designs">Designs</a>
     <a href="#lightlab">Light Lab</a>
     <a href="#frames">Frame Finder</a>
@@ -404,10 +429,55 @@ footer a.fl:hover{color:var(--cyan);transform:translateX(4px)}
   </div>
 </section>
 
+<!-- ═══════════ COATING HOUSES ═══════════ -->
+<section id="houses">
+  <div class="wrap">
+    <div class="rv"><span class="kicker">Chapter 03 — The Coating Houses</span>
+    <h2 class="title">Two names do most of the world's <em>anti-reflective coating.</em></h2>
+    <p class="sub">ZEISS in Germany, Essilor's Crizal in France. We fit both. Here's what each is genuinely good at — and how to pick without being upsold.</p></div>
+
+    <div class="houses">
+      <div class="house z rv d1">
+        <span class="origin">Germany · Since 1846</span>
+        <h3>ZEISS DuraVision</h3>
+        <p class="strap">Optics house first, eyewear second. The same engineering culture behind microscope and cinema glass.</p>
+        <ul>
+          <li><b>DuraVision Platinum UV</b>The hardest coat in the range — around 3× more scratch-resistant than a standard hard coat, with full UV to 400nm.</li>
+          <li><b>DuraVision BlueGuard</b>Blue-violet filtering built into the lens material itself, so there's no blue sheen bouncing off the surface.</li>
+          <li><b>DuraVision Chrome / Silver</b>Mid-tier coats — real anti-reflective performance at a friendlier price.</li>
+        </ul>
+        <div class="known"><b>Known for:</b> durability, and a very neutral residual reflex — the faint colour you see reflected off the lens is subtle rather than vivid.</div>
+      </div>
+
+      <div class="house c rv d2">
+        <span class="origin">France · Essilor</span>
+        <h3>Crizal</h3>
+        <p class="strap">The most-worn anti-reflective coating in the world, and the broadest range — there's a Crizal tuned to almost every use case.</p>
+        <ul>
+          <li><b>Crizal Sapphire HR</b>The flagship. Cuts reflections arriving from multiple angles, not just head-on — noticeably better on camera and under overhead light.</li>
+          <li><b>Crizal Drive</b>Tuned specifically for night driving, reducing the halo and starburst from modern LED and xenon headlights.</li>
+          <li><b>Crizal Prevencia</b>Selective blue-violet filtering while keeping colour rendering natural — no yellow cast.</li>
+          <li><b>Crizal Rock</b>Built around scratch and abrasion resistance for people who are hard on their glasses.</li>
+          <li><b>Crizal Easy Pro</b>The entry point. Honest anti-reflective performance without the flagship price.</li>
+        </ul>
+        <div class="known"><b>Known for:</b> range, and the <b>E-SPF</b> rating — Essilor's UV index that uniquely accounts for ultraviolet reflecting off the <em>back</em> surface of the lens into your eye.</div>
+      </div>
+    </div>
+
+    <div class="verdict rv d3">
+      <div class="vi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <div>
+        <h4>So which one should you actually buy?</h4>
+        <p>Honestly — for most prescriptions, either flagship will serve you well, and the difference between a good coating and <em>no</em> coating is far larger than the difference between these two. Drive a lot at night? <b>Crizal Drive.</b> Rough on your glasses, or want the hardest surface? <b>ZEISS DuraVision Platinum.</b> Tight budget? Take a mid-tier coat from either house over a bare lens, every time. Come in and we'll show you both under the shop lights before you decide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════ THICKNESS LAB ═══════════ -->
 <section id="thickness">
   <div class="wrap">
-    <div class="rv"><span class="kicker">Chapter 03 — The Thickness Lab</span>
+    <div class="rv"><span class="kicker">Chapter 04 — The Thickness Lab</span>
     <h2 class="title">Why two lenses with the <em>same power</em> look completely different.</h2>
     <p class="sub">Higher-index materials bend light more efficiently, so the lens can be dramatically thinner and lighter. Pick your power, switch the index, watch the edge.</p></div>
 
@@ -453,7 +523,7 @@ footer a.fl:hover{color:var(--cyan);transform:translateX(4px)}
 <!-- ═══════════ LENS DESIGNS ═══════════ -->
 <section id="designs" style="background:linear-gradient(180deg,transparent,rgba(14,22,38,.6),transparent)">
   <div class="wrap">
-    <div class="rv"><span class="kicker">Chapter 04 — Lens Designs</span>
+    <div class="rv"><span class="kicker">Chapter 05 — Lens Designs</span>
     <h2 class="title">One lens, or <em>three vision zones?</em></h2>
     <p class="sub">After 40, eyes lose near focus — presbyopia. The fix lives in the lens design. Switch between the three architectures and watch the zones light up.</p></div>
 
@@ -497,7 +567,7 @@ footer a.fl:hover{color:var(--cyan);transform:translateX(4px)}
 <!-- ═══════════ LIGHT LAB ═══════════ -->
 <section id="lightlab">
   <div class="wrap">
-    <div class="rv"><span class="kicker">Chapter 05 — The Light Lab</span>
+    <div class="rv"><span class="kicker">Chapter 06 — The Light Lab</span>
     <h2 class="title">Lenses that <em>react to light</em> — try them.</h2>
     <p class="sub">Modern lenses don't just correct — they manage light. Flip the switches, drag the sun.</p></div>
 
@@ -543,7 +613,7 @@ footer a.fl:hover{color:var(--cyan);transform:translateX(4px)}
 <!-- ═══════════ FRAME FINDER ═══════════ -->
 <section id="frames" style="background:linear-gradient(180deg,transparent,rgba(14,22,38,.6),transparent)">
   <div class="wrap">
-    <div class="rv"><span class="kicker">Chapter 06 — Frame Intelligence</span>
+    <div class="rv"><span class="kicker">Chapter 07 — Frame Intelligence</span>
     <h2 class="title">The rule of frames: <em>contrast beats match.</em></h2>
     <p class="sub">A frame should contrast your face geometry — angular frames soften round faces, curved frames soften angular ones. Tap your face shape.</p></div>
 
@@ -597,7 +667,7 @@ footer a.fl:hover{color:var(--cyan);transform:translateX(4px)}
 <!-- ═══════════ CONTACT LENSES ═══════════ -->
 <section id="contacts">
   <div class="wrap">
-    <div class="rv"><span class="kicker">Chapter 07 — Beyond Frames</span>
+    <div class="rv"><span class="kicker">Chapter 08 — Beyond Frames</span>
     <h2 class="title">Contact lenses, <em>fitted properly.</em></h2>
     <p class="sub">A contact lens is a medical device sitting on your cornea — the fit matters as much as the power. We measure curvature, trial the lens, and teach first-timers hands-on.</p></div>
 
@@ -633,7 +703,7 @@ footer a.fl:hover{color:var(--cyan);transform:translateX(4px)}
 <!-- ═══════════ BRANDS ═══════════ -->
 <section id="brands">
   <div class="wrap">
-    <div class="rv"><span class="kicker">Chapter 08 — The House Collection</span>
+    <div class="rv"><span class="kicker">Chapter 09 — The House Collection</span>
     <h2 class="title">Curated brands, <em>honest guidance.</em></h2>
     <p class="sub">Every brand here earns its shelf. Hover a card — each one teaches you something.</p></div>
 
