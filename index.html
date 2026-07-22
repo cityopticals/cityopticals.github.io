@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>City Opticals — The Science of Seeing | Kalaburagi</title>
+<meta name="description" content="An immersive guide to lenses, coatings and frames. ZEISS · Crizal · Ray-Ban · Oakley. City Opticals, Kalaburagi — where eye care meets craft."/>
+<meta name="theme-color" content="#05070d"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Optician","name":"City Opticals",
+"telephone":"+91-94490-60045",
+"address":{"@type":"PostalAddress","streetAddress":"Shop No 09, GK Complex, Opp Mohan Lodge, MSK Mill Road, SVP Chowk","addressLocality":"Kalaburagi","addressRegion":"Karnataka","postalCode":"585102","addressCountry":"IN"},
+"openingHours":"Mo-Su 10:00-22:00","priceRange":"₹₹"}
+</script>
+<style>
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --void:#05070d; --deep:#0a0f1c; --panel:#0e1626; --panel-2:#121c30;
+  --line:rgba(140,170,220,.12); --line-2:rgba(140,170,220,.22);
+  --ice:#eaf2ff; --mist:#8fa3c4; --dim:#5a6d8f;
+  --cyan:#5eead4; --cyan-glow:rgba(94,234,212,.5);
+  --gold:#e8c07a; --gold-2:#c9963f;
+  --violet:#8b9dff;
+  --wa:#25d366;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Outfit','Segoe UI',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--ice);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--cyan);color:#04211b}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{position:relative;padding:120px 0}
+@media(max-width:760px){section{padding:80px 0}}
+
+/* scrollbar */
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--void)}
+::-webkit-scrollbar-thumb{background:#1c2a44;border-radius:99px}::-webkit-scrollbar-thumb:hover{background:#2a3d61}
+
+/* ============ TYPO ============ */
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);margin-bottom:22px}
+.kicker::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}
+h2.title{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.01em;margin-bottom:20px}
+h2.title em{font-style:italic;color:var(--gold)}
+.sub{color:var(--mist);font-size:1.08rem;max-width:620px;font-weight:300}
+
+/* ============ PROGRESS + NAV ============ */
+#progress{position:fixed;top:0;left:0;height:2px;width:0%;z-index:100;background:linear-gradient(90deg,var(--cyan),var(--gold));box-shadow:0 0 12px var(--cyan-glow)}
+nav#nav{position:fixed;top:0;left:0;right:0;z-index:90;padding:0 28px;height:74px;display:flex;align-items:center;justify-content:space-between;transition:.4s;border-bottom:1px solid transparent}
+nav#nav.solid{background:rgba(5,7,13,.82);backdrop-filter:blur(18px);border-bottom-color:var(--line)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:1.1rem;letter-spacing:.04em}
+.logo svg{filter:drop-shadow(0 0 8px rgba(94,234,212,.4))}
+.nav-l{display:flex;gap:34px}
+.nav-l a{font-size:.9rem;font-weight:500;color:var(--mist);letter-spacing:.04em;position:relative;transition:.3s}
+.nav-l a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--cyan);transition:.35s var(--ease)}
+.nav-l a:hover{color:var(--ice)}.nav-l a:hover::after{width:100%}
+@media(max-width:900px){.nav-l{display:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;padding:14px 28px;border-radius:99px;border:1px solid transparent;transition:.35s var(--ease);position:relative;overflow:hidden}
+.btn-wa{background:var(--wa);color:#03240f}
+.btn-wa:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 40px rgba(37,211,102,.35)}
+.btn-line{border-color:var(--line-2);color:var(--ice)}
+.btn-line:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 24px rgba(94,234,212,.15)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#2b1c05}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(232,192,122,.3)}
+.btn.sm{padding:10px 20px;font-size:.85rem}
+
+/* ============ HERO ============ */
+#hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+#stars{position:absolute;inset:0;z-index:0}
+.hero-halo{position:absolute;z-index:1;top:50%;left:72%;transform:translate(-50%,-50%);width:min(760px,90vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,rgba(94,234,212,.16),transparent 42%),radial-gradient(circle at 62% 66%,rgba(232,192,122,.10),transparent 46%);
+  border:1px solid rgba(140,170,220,.10);animation:halo 14s linear infinite}
+.hero-halo::before,.hero-halo::after{content:"";position:absolute;inset:8%;border-radius:50%;border:1px solid rgba(140,170,220,.08)}
+.hero-halo::after{inset:19%;border-color:rgba(232,192,122,.12);border-style:dashed}
+@keyframes halo{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-in{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 24px;width:100%}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mist);border:1px solid var(--line-2);border-radius:99px;padding:9px 20px;margin-bottom:34px;backdrop-filter:blur(6px)}
+.hero-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 2.2s infinite}
+@keyframes blink{50%{opacity:.35}}
+h1.mega{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,7.4vw,5.6rem);line-height:1.02;letter-spacing:-.02em;max-width:13ch}
+h1.mega .l{display:block;overflow:hidden}
+h1.mega .l span{display:inline-block;transform:translateY(110%);animation:rise 1.1s var(--ease) forwards}
+h1.mega .l:nth-child(2) span{animation-delay:.14s}
+h1.mega .l:nth-child(3) span{animation-delay:.28s}
+@keyframes rise{to{transform:none}}
+h1.mega em{font-style:italic;background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1.mega .gold{color:var(--gold);font-style:italic}
+.hero-sub{margin:30px 0 42px;color:var(--mist);font-size:1.12rem;max-width:520px;font-weight:300;opacity:0;animation:fade 1s .55s forwards}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fade 1s .75s forwards}
+@keyframes fade{to{opacity:1}}
+.hero-meta{display:flex;gap:44px;margin-top:64px;flex-wrap:wrap;opacity:0;animation:fade 1s .95s forwards}
+.hero-meta .m b{display:block;font-family:var(--serif);font-size:1.9rem;font-weight:500;color:var(--ice)}
+.hero-meta .m span{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--dim);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase}
+.scroll-cue .wheel{width:22px;height:36px;border:1.5px solid var(--dim);border-radius:12px;position:relative}
+.scroll-cue .wheel::after{content:"";position:absolute;top:6px;left:50%;width:3px;height:7px;margin-left:-1.5px;border-radius:3px;background:var(--cyan);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+
+/* ============ MARQUEE ============ */
+.marquee{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;background:rgba(14,22,38,.5)}
+.marq-track{display:flex;gap:70px;width:max-content;animation:marq 30s linear infinite}
+.marquee:hover .marq-track{animation-play-state:paused}
+.marq-track span{font-family:var(--serif);font-size:1.35rem;font-weight:300;letter-spacing:.12em;color:var(--dim);white-space:nowrap;display:flex;align-items:center;gap:70px}
+.marq-track span::after{content:"◆";font-size:.55rem;color:var(--gold)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ============ REVEAL ============ */
+.rv{opacity:0;transform:translateY(42px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+
+/* ============ LENS ANATOMY (sticky exploded view) ============ */
+#anatomy .stage{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;min-height:70vh}
+@media(max-width:860px){#anatomy .stage{grid-template-columns:1fr;gap:40px}}
+.layers-viz{position:relative;height:480px;display:grid;place-items:center;perspective:900px}
+.layer{position:absolute;width:min(300px,72vw);height:min(300px,72vw);border-radius:50%;transform-style:preserve-3d;transition:transform 1s var(--ease),opacity 1s var(--ease);display:grid;place-items:center}
+.layer .ring{position:absolute;inset:0;border-radius:50%}
+.layer .lab{position:absolute;left:calc(100% + 4px);top:50%;white-space:nowrap;font-size:.8rem;letter-spacing:.1em;color:var(--mist);opacity:0;transition:.6s .3s;display:flex;align-items:center;gap:10px}
+.layer .lab::before{content:"";width:34px;height:1px;background:var(--line-2)}
+@media(max-width:860px){.layer .lab{display:none}}
+.lz.on .layer .lab{opacity:1}
+.l1 .ring{border:1.5px solid rgba(94,234,212,.85);box-shadow:0 0 30px rgba(94,234,212,.25),inset 0 0 30px rgba(94,234,212,.08)}
+.l2 .ring{border:1.5px solid rgba(139,157,255,.7);box-shadow:0 0 24px rgba(139,157,255,.2)}
+.l3 .ring{border:1.5px solid rgba(232,192,122,.8);box-shadow:0 0 24px rgba(232,192,122,.2)}
+.l4 .ring{border:1.5px solid rgba(140,170,220,.5)}
+.l5 .ring{background:radial-gradient(circle at 36% 32%,rgba(234,242,255,.16),rgba(14,22,38,.9) 70%);border:1.5px solid rgba(140,170,220,.6);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.lz.on .l1{transform:translateZ(150px) translateY(-140px) rotateX(58deg)}
+.lz.on .l2{transform:translateZ(110px) translateY(-70px) rotateX(58deg)}
+.lz.on .l3{transform:translateZ(70px) translateY(0px) rotateX(58deg)}
+.lz.on .l4{transform:translateZ(35px) translateY(70px) rotateX(58deg)}
+.lz.on .l5{transform:translateZ(0) translateY(140px) rotateX(58deg)}
+.lz .layer{transform:rotateX(58deg)}
+.anat-list{display:flex;flex-direction:column;gap:6px}
+.anat-item{padding:20px 22px;border:1px solid var(--line);border-radius:16px;transition:.4s var(--ease);cursor:default;background:rgba(14,22,38,.4)}
+.anat-item:hover{border-color:var(--line-2);background:var(--panel);transform:translateX(8px)}
+.anat-item h4{font-size:1.02rem;font-weight:600;display:flex;align-items:center;gap:12px}
+.anat-item h4 i{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.anat-item p{color:var(--mist);font-size:.92rem;font-weight:300;margin-top:5px}
+
+/* ============ GLARE SLIDER ============ */
+.glare-demo{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line-2);height:440px;user-select:none;touch-action:none;cursor:ew-resize;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.gl-pane{position:absolute;inset:0;display:grid;place-items:center}
+.gl-bare{background:radial-gradient(600px 300px at 30% 20%,rgba(255,255,255,.16),transparent 60%),linear-gradient(160deg,#1a2436,#0a0f1c)}
+.gl-coated{background:linear-gradient(160deg,#0d1626,#070b14);clip-path:inset(0 0 0 var(--cut,50%))}
+.night{position:relative;width:82%;height:70%}
+.lamp{position:absolute;border-radius:50%}
+.gl-bare .lamp{filter:blur(2px)}
+.gl-bare .lamp::after{content:"";position:absolute;inset:-160%;background:radial-gradient(closest-side,rgba(255,240,200,.5),transparent 70%);border-radius:50%}
+.gl-bare .lamp::before{content:"";position:absolute;top:50%;left:50%;width:340%;height:26%;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,rgba(255,240,200,.55),transparent)}
+.gl-coated .lamp::after{content:"";position:absolute;inset:-55%;background:radial-gradient(closest-side,rgba(255,240,200,.22),transparent 70%);border-radius:50%}
+.gl-handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:var(--cyan);z-index:5;box-shadow:0 0 20px var(--cyan-glow)}
+.gl-handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--cyan);color:#04211b;font-size:.8rem;font-weight:700;padding:10px 12px;border-radius:99px;white-space:nowrap;letter-spacing:2px}
+.gl-tag{position:absolute;bottom:18px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;padding:8px 16px;border-radius:99px;backdrop-filter:blur(8px);z-index:4}
+.gl-tag.a{left:18px;background:rgba(255,120,120,.12);color:#ff9d9d;border:1px solid rgba(255,120,120,.3)}
+.gl-tag.b{right:18px;background:rgba(94,234,212,.1);color:var(--cyan);border:1px solid rgba(94,234,212,.3)}
+.coat-pills{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.pill{padding:10px 20px;border-radius:99px;border:1px solid var(--line-2);font-size:.85rem;color:var(--mist);display:flex;gap:8px;align-items:center}
+.pill b{color:var(--ice);font-weight:600}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+
+/* ============ THICKNESS SIM ============ */
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:860px){.sim{grid-template-columns:1fr;gap:36px}}
+.sim-card{background:linear-gradient(160deg,var(--panel),var(--deep));border:1px solid var(--line-2);border-radius:24px;padding:40px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.sim-lens-box{display:grid;place-items:center;height:280px}
+#lensSVG path{transition:d .5s var(--ease)}
+.idx-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:26px 0 20px}
+.idx-tabs button{padding:13px 6px;border-radius:14px;border:1px solid var(--line-2);background:transparent;color:var(--mist);font-weight:600;font-size:.92rem;transition:.3s}
+.idx-tabs button small{display:block;font-weight:400;font-size:.68rem;letter-spacing:.06em;color:var(--dim);margin-top:2px}
+.idx-tabs button.on{background:rgba(94,234,212,.1);border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 20px rgba(94,234,212,.12)}
+.pw-row{display:flex;align-items:center;gap:16px;color:var(--mist);font-size:.9rem}
+input[type=range]{flex:1;appearance:none;height:4px;border-radius:99px;background:#1c2a44;outline:none}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--gold);border:3px solid #05070d;box-shadow:0 0 14px rgba(232,192,122,.6);cursor:grab}
+.sim-read{display:flex;justify-content:space-between;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.sim-read div b{display:block;font-family:var(--serif);font-size:1.7rem;color:var(--gold)}
+.sim-read div span{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+/* ============ FACE SHAPE FINDER ============ */
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0 30px}
+@media(max-width:700px){.faces{grid-template-columns:repeat(2,1fr)}}
+.face-btn{padding:24px 10px;border-radius:20px;border:1px solid var(--line-2);background:rgba(14,22,38,.4);color:var(--mist);display:flex;flex-direction:column;align-items:center;gap:12px;transition:.35s var(--ease);font-weight:600;font-size:.9rem;letter-spacing:.04em}
+.face-btn svg{transition:.35s}
+.face-btn:hover{transform:translateY(-4px);border-color:var(--line-2);background:var(--panel)}
+.face-btn.on{border-color:var(--gold);background:rgba(232,192,122,.07);color:var(--gold);box-shadow:0 16px 44px rgba(232,192,122,.12)}
+.face-result{border:1px solid var(--line-2);border-radius:24px;padding:36px;background:linear-gradient(160deg,var(--panel),var(--deep));display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;min-height:170px;transition:.4s}
+@media(max-width:700px){.face-result{grid-template-columns:1fr}}
+.face-result .rec-frames{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rec-chip{padding:8px 16px;border-radius:99px;background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.3);color:var(--cyan);font-size:.82rem;font-weight:600}
+.face-result h3{font-family:var(--serif);font-size:1.5rem;font-weight:500;color:var(--gold)}
+.face-result p{color:var(--mist);font-weight:300;margin-top:6px}
+#faceIllustration{filter:drop-shadow(0 0 20px rgba(94,234,212,.15))}
+
+/* ============ BRAND CONSTELLATION ============ */
+.brand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+@media(max-width:860px){.brand-grid{grid-template-columns:1fr}}
+.bcard{position:relative;border:1px solid var(--line);border-radius:22px;padding:36px 30px;background:rgba(14,22,38,.45);overflow:hidden;transition:.45s var(--ease)}
+.bcard::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at var(--mx,50%) var(--my,0%),rgba(94,234,212,.09),transparent 60%);opacity:0;transition:.4s}
+.bcard:hover{transform:translateY(-8px);border-color:var(--line-2);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.bcard:hover::before{opacity:1}
+.bcard h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;letter-spacing:.02em}
+.bcard .tier{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:block}
+.bcard p{color:var(--mist);font-size:.93rem;font-weight:300;margin-top:10px}
+.bcard .edu{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--dim)}
+.bcard .edu b{color:var(--cyan);font-weight:600}
+
+/* ============ JOURNEY TIMELINE ============ */
+.journey{position:relative;margin-top:70px}
+.journey::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--cyan),var(--gold),transparent)}
+.j-step{position:relative;padding:0 0 54px 84px}
+.j-step .num{position:absolute;left:0;top:0;width:53px;height:53px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:1.2rem;color:var(--cyan);background:var(--deep);border:1px solid var(--line-2);box-shadow:0 0 24px rgba(94,234,212,.12)}
+.j-step h3{font-size:1.25rem;font-weight:600;margin-bottom:6px}
+.j-step p{color:var(--mist);font-weight:300;max-width:560px}
+.j-step .tag{display:inline-block;margin-top:10px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(232,192,122,.3);padding:6px 14px;border-radius:99px}
+
+/* ============ CTA / FOOTER ============ */
+.finale{text-align:center;overflow:hidden}
+.finale h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05}
+.finale h2 em{font-style:italic;color:var(--gold)}
+.finale .sub{margin:24px auto 40px}
+footer{border-top:1px solid var(--line);padding:60px 0 34px;background:var(--deep)}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+@media(max-width:800px){.f-grid{grid-template-columns:1fr}}
+footer h4{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+footer a.fl{display:block;color:var(--mist);padding:5px 0;font-size:.95rem;font-weight:300;transition:.3s}
+footer a.fl:hover{color:var(--cyan);transform:translateX(4px)}
+.f-bot{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--dim);font-size:.83rem}
+.fab{position:fixed;right:24px;bottom:24px;z-index:80;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#03240f;box-shadow:0 12px 34px rgba(37,211,102,.45);transition:.3s;animation:fpulse 2.6s infinite}
+.fab:hover{transform:scale(1.1) rotate(6deg)}
+@keyframes fpulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 0 0 20px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+/* ============ LENS DESIGNS ============ */
+.seg{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 30px}
+.seg button{padding:13px 26px;border-radius:99px;border:1px solid var(--line-2);background:transparent;color:var(--mist);font-weight:600;font-size:.95rem;transition:.3s}
+.seg button.on{background:rgba(94,234,212,.1);border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 20px rgba(94,234,212,.12)}
+.des-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:860px){.des-grid{grid-template-columns:1fr;gap:34px}}
+.zone-box{display:grid;place-items:center;background:linear-gradient(160deg,var(--panel),var(--deep));border:1px solid var(--line-2);border-radius:24px;padding:34px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.zone-box svg .zn{transition:opacity .6s var(--ease)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;justify-content:center}
+.legend span{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--mist);letter-spacing:.04em}
+.legend i{width:12px;height:12px;border-radius:4px}
+/* ============ LIGHT LAB ============ */
+.lab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+@media(max-width:900px){.lab-grid{grid-template-columns:1fr}}
+.lab-card{border:1px solid var(--line-2);border-radius:22px;padding:30px;background:linear-gradient(160deg,var(--panel),var(--deep));display:flex;flex-direction:column;gap:18px;transition:.4s var(--ease)}
+.lab-card:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.lab-card h3{font-size:1.12rem;font-weight:600}
+.lab-card p{color:var(--mist);font-size:.9rem;font-weight:300;flex:1}
+.lab-stage{height:170px;border-radius:16px;border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center}
+.switch{position:relative;width:58px;height:30px;border-radius:99px;background:#1c2a44;border:1px solid var(--line-2);cursor:pointer;transition:.3s;flex:0 0 58px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mist);transition:.3s var(--ease)}
+.switch.on{background:rgba(94,234,212,.25);border-color:var(--cyan)}
+.switch.on::after{left:31px;background:var(--cyan);box-shadow:0 0 12px var(--cyan-glow)}
+.sw-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.85rem;color:var(--mist);font-weight:600;letter-spacing:.04em}
+/* blue demo */
+.screen-mock{width:110px;height:130px;border-radius:12px;background:linear-gradient(160deg,#233a63,#101f3c);border:2px solid #31497a;position:relative;overflow:hidden}
+.screen-mock::before{content:"";position:absolute;inset:12px;border-radius:6px;background:repeating-linear-gradient(180deg,rgba(160,190,255,.25) 0 8px,transparent 8px 16px)}
+.blue-haze{position:absolute;inset:-30%;background:radial-gradient(closest-side,rgba(90,140,255,.55),transparent 75%);transition:opacity .6s;pointer-events:none}
+.lab-card.filtered .blue-haze{opacity:0}
+.lab-card.filtered .screen-mock{border-color:#3d5c46}
+/* photochromic */
+.pc-lens{width:120px;height:120px;border-radius:50%;border:2.5px solid rgba(200,220,255,.7);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.25),rgba(200,215,240,.06) 60%);position:relative;transition:.2s}
+.pc-tint{position:absolute;inset:0;border-radius:50%;background:#2a2530;opacity:0;transition:.2s}
+.pc-sun{position:absolute;top:12px;right:14px;color:var(--gold);transition:.3s}
+/* polarized */
+.water{position:absolute;inset:0;background:linear-gradient(180deg,#0e2036 40%,#0d2c44 40%,#0a1f33)}
+.gl-streaks{position:absolute;left:0;right:0;top:40%;bottom:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.28) 0 2px,transparent 2px 14px);filter:blur(1px);transition:opacity .6s}
+.lab-card.pol .gl-streaks{opacity:.06}
+.fish{position:absolute;bottom:18%;left:34%;opacity:0;transition:.7s .1s;color:var(--cyan)}
+.lab-card.pol .fish{opacity:.85}
+/* care */
+.care-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:46px}
+@media(max-width:760px){.care-grid{grid-template-columns:1fr}}
+.care-col{border:1px solid var(--line-2);border-radius:22px;padding:32px;background:rgba(14,22,38,.45)}
+.care-col h3{font-family:var(--serif);font-size:1.3rem;font-weight:500;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.care-col.do h3{color:var(--cyan)}.care-col.dont h3{color:#ff9d9d}
+.care-col li{list-style:none;display:flex;gap:12px;padding:9px 0;color:var(--mist);font-weight:300;font-size:.95rem;border-bottom:1px dashed var(--line)}
+.care-col li:last-child{border-bottom:0}
+.care-col li b{color:var(--ice);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav id="nav">
+  <a href="#hero" class="logo">
+    <svg width="34" height="34" viewBox="0 0 40 40" fill="none"><circle cx="12" cy="20" r="8" stroke="#5eead4" stroke-width="2"/><circle cx="28" cy="20" r="8" stroke="#e8c07a" stroke-width="2"/><path d="M20.3 20h-.6" stroke="#eaf2ff" stroke-width="2"/></svg>
+    CITY&nbsp;OPTICALS
+  </a>
+  <div class="nav-l">
+    <a href="#anatomy">Lens Science</a>
+    <a href="#designs">Designs</a>
+    <a href="#lightlab">Light Lab</a>
+    <a href="#frames">Frame Finder</a>
+    <a href="#contacts">Contacts</a>
+    <a href="#brands">Brands</a>
+  </div>
+  <a class="btn btn-wa sm" href="https://wa.me/919449060045?text=Hi%20City%20Opticals%2C%20I%27d%20like%20to%20book%20an%20eye%20test." target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.06L2 22l5.06-1.33A10 10 0 1 0 12 2z"/></svg>
+    Book Eye Test
+  </a>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero">
+  <canvas id="stars"></canvas>
+  <div class="hero-halo" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="hero-tag"><span class="dot"></span> Kalaburagi · Est. eye-care atelier · Open 7 days</div>
+    <h1 class="mega">
+      <span class="l"><span>Vision is a</span></span>
+      <span class="l"><span><em>science.</em></span></span>
+      <span class="l"><span>We made it an <span class="gold">art.</span></span></span>
+    </h1>
+    <p class="hero-sub">Step inside the optics lab. Learn what actually sits on your lens, why frames fit the way they do — and leave knowing exactly what your eyes deserve.</p>
+    <div class="hero-cta">
+      <a class="btn btn-wa" href="https://wa.me/919449060045?text=Hi%20City%20Opticals%2C%20I%27d%20like%20to%20book%20an%20eye%20test." target="_blank" rel="noopener">Book a Free Eye Test</a>
+      <a class="btn btn-line" href="#anatomy">Explore the Science ↓</a>
+    </div>
+    <div class="hero-meta">
+      <div class="m"><b data-count="15">0</b><span>Years of craft</span></div>
+      <div class="m"><b data-count="7">0</b><span>Lens layers explained</span></div>
+      <div class="m"><b>ZEISS</b><span>Authorised optics</span></div>
+      <div class="m"><b>Crizal</b><span>Essilor coatings</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="wheel"></div>scroll</div>
+</section>
+
+<!-- ═══════════ MARQUEE ═══════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marq-track">
+    <span>ZEISS</span><span>CRIZAL</span><span>RAY-BAN</span><span>OAKLEY</span><span>TITAN EYEPLUS</span><span>VINCENT CHASE</span><span>FASTRACK</span>
+    <span>ZEISS</span><span>CRIZAL</span><span>RAY-BAN</span><span>OAKLEY</span><span>TITAN EYEPLUS</span><span>VINCENT CHASE</span><span>FASTRACK</span>
+  </div>
+</div>
+
+<!-- ═══════════ LENS ANATOMY ═══════════ -->
+<section id="anatomy">
+  <div class="wrap">
+    <div class="rv"><span class="kicker">Chapter 01 — Lens Science</span>
+    <h2 class="title">Your lens is not glass.<br>It's a <em>seven-layer instrument.</em></h2>
+    <p class="sub">Scroll the stack apart. A modern premium lens — a ZEISS DuraVision or an Essilor Crizal — is engineered like a camera lens for your face.</p></div>
+
+    <div class="stage">
+      <div class="layers-viz lz rv" id="lz">
+        <div class="layer l1"><div class="ring"></div><div class="lab">Anti-smudge · oleophobic top coat</div></div>
+        <div class="layer l2"><div class="ring"></div><div class="lab">Anti-reflective interference layers</div></div>
+        <div class="layer l3"><div class="ring"></div><div class="lab">UV filter · blocks up to 400nm</div></div>
+        <div class="layer l4"><div class="ring"></div><div class="lab">Hard coat · scratch armour</div></div>
+        <div class="layer l5"><div class="ring"></div><div class="lab">Lens substrate · your prescription</div></div>
+      </div>
+      <div class="anat-list">
+        <div class="anat-item rv d1"><h4><i style="background:#5eead4"></i>Anti-smudge top coat</h4><p>An invisible oleophobic film. Fingerprints, dust and water slide off instead of sticking — the reason premium lenses wipe clean in one pass.</p></div>
+        <div class="anat-item rv d2"><h4><i style="background:#8b9dff"></i>Anti-reflective stack</h4><p>Multiple nano-layers tuned to cancel reflections by interference. This is the heart of <b>Crizal</b> and <b>ZEISS DuraVision Platinum</b> — up to 99% light transmission.</p></div>
+        <div class="anat-item rv d3"><h4><i style="background:#e8c07a"></i>Full UV filter</h4><p>Blocks ultraviolet to 400nm from the front <em>and</em> back surface. Your lenses become daily sunscreen for your eyes.</p></div>
+        <div class="anat-item rv d4"><h4><i style="background:#8fa3c4"></i>Hard coat + substrate</h4><p>A quartz-like armour over the optical core that carries your exact prescription — surfaced to a tolerance finer than a human hair.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ GLARE DEMO ═══════════ -->
+<section id="coatings" style="background:linear-gradient(180deg,transparent,rgba(14,22,38,.6),transparent)">
+  <div class="wrap">
+    <div class="rv"><span class="kicker">Chapter 02 — See the difference</span>
+    <h2 class="title">Night driving, <em>with and without</em> anti-reflective coating.</h2>
+    <p class="sub">Drag the divider. Left is an uncoated lens at night — halos, starbursts, scattered light. Right is what a Crizal / ZEISS-coated lens gives back to you.</p></div>
+
+    <div class="glare-demo rv d1" id="glare">
+      <div class="gl-pane gl-bare">
+        <div class="night">
+          <div class="lamp" style="left:18%;top:22%;width:26px;height:26px;background:#fff2cf"></div>
+          <div class="lamp" style="left:55%;top:14%;width:20px;height:20px;background:#fff2cf"></div>
+          <div class="lamp" style="left:78%;top:45%;width:30px;height:30px;background:#ffe9b8"></div>
+          <div class="lamp" style="left:34%;top:62%;width:22px;height:22px;background:#fff2cf"></div>
+        </div>
+      </div>
+      <div class="gl-pane gl-coated">
+        <div class="night">
+          <div class="lamp" style="left:18%;top:22%;width:26px;height:26px;background:#fff2cf"></div>
+          <div class="lamp" style="left:55%;top:14%;width:20px;height:20px;background:#fff2cf"></div>
+          <div class="lamp" style="left:78%;top:45%;width:30px;height:30px;background:#ffe9b8"></div>
+          <div class="lamp" style="left:34%;top:62%;width:22px;height:22px;background:#fff2cf"></div>
+        </div>
+      </div>
+      <div class="gl-handle"></div>
+      <span class="gl-tag a">Uncoated · glare</span>
+      <span class="gl-tag b">AR coated · clarity</span>
+    </div>
+
+    <div class="coat-pills rv d2">
+      <div class="pill"><i></i><b>Crizal Sapphire</b>&nbsp;· Essilor's flagship AR</div>
+      <div class="pill"><i></i><b>ZEISS DuraVision Platinum UV</b>&nbsp;· hardest ZEISS coat</div>
+      <div class="pill"><i></i><b>Blue-filter options</b>&nbsp;· for heavy screen days</div>
+      <div class="pill"><i></i><b>Photochromic</b>&nbsp;· darkens in sunlight</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ THICKNESS LAB ═══════════ -->
+<section id="thickness">
+  <div class="wrap">
+    <div class="rv"><span class="kicker">Chapter 03 — The Thickness Lab</span>
+    <h2 class="title">Why two lenses with the <em>same power</em> look completely different.</h2>
+    <p class="sub">Higher-index materials bend light more efficiently, so the lens can be dramatically thinner and lighter. Pick your power, switch the index, watch the edge.</p></div>
+
+    <div class="sim" style="margin-top:56px">
+      <div class="sim-card rv d1">
+        <div class="sim-lens-box">
+          <svg id="lensSVG" viewBox="0 0 300 260" width="100%" height="100%" fill="none">
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#9fb8e8" stop-opacity=".55"/>
+                <stop offset=".5" stop-color="#dce8ff" stop-opacity=".2"/>
+                <stop offset="1" stop-color="#5eead4" stop-opacity=".4"/>
+              </linearGradient>
+            </defs>
+            <path id="lensShape" d="" fill="url(#lg)" stroke="#9fb8e8" stroke-opacity=".8" stroke-width="1.5"/>
+            <line x1="30" y1="240" x2="270" y2="240" stroke="#2a3d61"/>
+            <text x="150" y="256" text-anchor="middle" font-size="11" fill="#5a6d8f" letter-spacing="2">EDGE PROFILE · MINUS LENS</text>
+          </svg>
+        </div>
+        <div class="idx-tabs" id="idxTabs">
+          <button data-idx="1.50" class="on">1.50<small>Standard</small></button>
+          <button data-idx="1.60">1.60<small>Thin · MR-8</small></button>
+          <button data-idx="1.67">1.67<small>Thinner</small></button>
+          <button data-idx="1.74">1.74<small>Thinnest</small></button>
+        </div>
+        <div class="pw-row"><span>-1.0</span><input type="range" id="power" min="1" max="8" step="0.5" value="4"><span>-8.0</span></div>
+        <div class="sim-read">
+          <div><b id="edgeOut">4.6 mm</b><span>Approx. edge</span></div>
+          <div><b id="pwOut">-4.0 D</b><span>Power</span></div>
+          <div><b id="saveOut">—</b><span>Vs standard</span></div>
+        </div>
+      </div>
+      <div class="rv d2">
+        <div class="anat-item" style="margin-bottom:10px"><h4><i style="background:#5eead4"></i>1.50 — Standard</h4><p>Great value for low powers (up to ±2). Beyond that, edges thicken fast.</p></div>
+        <div class="anat-item" style="margin-bottom:10px"><h4><i style="background:#8b9dff"></i>1.60 — MR-8 thin</h4><p>The sweet spot we fit most. ~20% thinner, tougher, and drill-mount safe for rimless frames.</p></div>
+        <div class="anat-item" style="margin-bottom:10px"><h4><i style="background:#e8c07a"></i>1.67 / 1.74 — Ultra thin</h4><p>For strong prescriptions (±5 and beyond). Your -7 no longer announces itself from across the room.</p></div>
+        <p style="color:var(--dim);font-size:.85rem;margin-top:18px">※ Edge values are illustrative — actual thickness depends on frame size, PD and lens design. We calculate yours precisely in-store.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ LENS DESIGNS ═══════════ -->
+<section id="designs" style="background:linear-gradient(180deg,transparent,rgba(14,22,38,.6),transparent)">
+  <div class="wrap">
+    <div class="rv"><span class="kicker">Chapter 04 — Lens Designs</span>
+    <h2 class="title">One lens, or <em>three vision zones?</em></h2>
+    <p class="sub">After 40, eyes lose near focus — presbyopia. The fix lives in the lens design. Switch between the three architectures and watch the zones light up.</p></div>
+
+    <div class="seg rv d1" id="desTabs">
+      <button class="on" data-des="sv">Single Vision</button>
+      <button data-des="bf">Bifocal</button>
+      <button data-des="pg">Progressive</button>
+    </div>
+
+    <div class="des-grid">
+      <div class="zone-box rv d1">
+        <svg id="zoneSVG" viewBox="0 0 300 240" width="100%" fill="none">
+          <defs>
+            <clipPath id="lensClip"><path d="M30 90 Q30 30 150 30 Q270 30 270 90 Q270 195 150 205 Q30 195 30 90Z"/></clipPath>
+          </defs>
+          <g clip-path="url(#lensClip)">
+            <rect class="zn z-dist" x="0" y="0" width="300" height="240" fill="rgba(94,234,212,.16)"/>
+            <rect class="zn z-mid"  x="0" y="118" width="300" height="52" fill="rgba(139,157,255,.22)" opacity="0"/>
+            <rect class="zn z-near" x="0" y="150" width="300" height="90" fill="rgba(232,192,122,.24)" opacity="0"/>
+            <path class="zn z-seg" d="M85 160 Q150 145 215 160 L215 240 L85 240 Z" fill="rgba(232,192,122,.26)" stroke="rgba(232,192,122,.7)" opacity="0"/>
+            <path class="zn z-corridor" d="M132 110 Q150 118 168 110 L176 240 L124 240 Z" fill="rgba(139,157,255,.18)" opacity="0"/>
+          </g>
+          <path d="M30 90 Q30 30 150 30 Q270 30 270 90 Q270 195 150 205 Q30 195 30 90Z" stroke="#9fb8e8" stroke-opacity=".85" stroke-width="1.6"/>
+          <text id="znLabel" x="150" y="228" text-anchor="middle" font-size="11" fill="#5a6d8f" letter-spacing="2">SINGLE VISION · ONE POWER EDGE TO EDGE</text>
+        </svg>
+        <div class="legend">
+          <span><i style="background:rgba(94,234,212,.6)"></i>Distance</span>
+          <span><i style="background:rgba(139,157,255,.6)"></i>Intermediate</span>
+          <span><i style="background:rgba(232,192,122,.6)"></i>Near / Reading</span>
+        </div>
+      </div>
+      <div id="desInfo">
+        <div class="anat-item rv d2" style="margin-bottom:10px"><h4><i style="background:#5eead4"></i><span id="dT1">One power, everywhere</span></h4><p id="dP1">The whole lens carries a single prescription — for distance, or for reading. Simple, crisp, and the widest possible field of view.</p></div>
+        <div class="anat-item rv d3" style="margin-bottom:10px"><h4><i style="background:#8b9dff"></i><span id="dT2">Best for</span></h4><p id="dP2">Under-40 eyes, first glasses, dedicated computer or reading pairs.</p></div>
+        <div class="anat-item rv d4"><h4><i style="background:#e8c07a"></i><span id="dT3">Our fitting note</span></h4><p id="dP3">Even a simple lens deserves exact centration — we measure your pupillary distance digitally, never by guess.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ LIGHT LAB ═══════════ -->
+<section id="lightlab">
+  <div class="wrap">
+    <div class="rv"><span class="kicker">Chapter 05 — The Light Lab</span>
+    <h2 class="title">Lenses that <em>react to light</em> — try them.</h2>
+    <p class="sub">Modern lenses don't just correct — they manage light. Flip the switches, drag the sun.</p></div>
+
+    <div class="lab-grid">
+      <div class="lab-card rv" id="blueCard">
+        <h3>Blue-Light Filter</h3>
+        <div class="lab-stage">
+          <div class="screen-mock"></div>
+          <div class="blue-haze"></div>
+        </div>
+        <p>Screens push out short-wavelength blue light that scatters in the eye and can strain it over long sessions. A blue filter (Crizal Prevencia, ZEISS BlueGuard) trims the harsh band while keeping colours honest.</p>
+        <div class="sw-row"><span>Filter: <b id="blueState">OFF</b></span><div class="switch" id="blueSw" role="switch" aria-checked="false" tabindex="0"></div></div>
+      </div>
+
+      <div class="lab-card rv d1" id="pcCard">
+        <h3>Photochromic</h3>
+        <div class="lab-stage">
+          <div class="pc-lens"><div class="pc-tint" id="pcTint"></div></div>
+          <div class="pc-sun" id="pcSun">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>
+          </div>
+        </div>
+        <p>One pair, indoors and out. UV-reactive molecules darken the lens in sunlight and fade back inside — ZEISS PhotoFusion X and Transitions GEN S do it in seconds, not minutes.</p>
+        <div class="pw-row"><span style="font-size:.8rem">Indoor</span><input type="range" id="sunSlider" min="0" max="100" value="0"><span style="font-size:.8rem">Full sun</span></div>
+      </div>
+
+      <div class="lab-card rv d2" id="polCard">
+        <h3>Polarized</h3>
+        <div class="lab-stage">
+          <div class="water"></div>
+          <div class="gl-streaks"></div>
+          <div class="fish">
+            <svg width="46" height="24" viewBox="0 0 46 24" fill="currentColor"><path d="M2 12c8-9 20-9 30-2l10-8v20l-10-8c-10 7-22 7-30-2z" opacity=".8"/><circle cx="9" cy="11" r="1.6" fill="#05070d"/></svg>
+          </div>
+        </div>
+        <p>Horizontal glare bouncing off water, glass and asphalt gets physically blocked by a polarizing film. Drivers and anglers swear by it — it's the difference between squinting at a surface and seeing through it.</p>
+        <div class="sw-row"><span>Polarizer: <b id="polState">OFF</b></span><div class="switch" id="polSw" role="switch" aria-checked="false" tabindex="0"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FRAME FINDER ═══════════ -->
+<section id="frames" style="background:linear-gradient(180deg,transparent,rgba(14,22,38,.6),transparent)">
+  <div class="wrap">
+    <div class="rv"><span class="kicker">Chapter 06 — Frame Intelligence</span>
+    <h2 class="title">The rule of frames: <em>contrast beats match.</em></h2>
+    <p class="sub">A frame should contrast your face geometry — angular frames soften round faces, curved frames soften angular ones. Tap your face shape.</p></div>
+
+    <div class="faces rv d1" id="faceBtns">
+      <button class="face-btn on" data-face="round">
+        <svg width="52" height="60" viewBox="0 0 52 60"><ellipse cx="26" cy="30" rx="22" ry="26" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        Round
+      </button>
+      <button class="face-btn" data-face="square">
+        <svg width="52" height="60" viewBox="0 0 52 60"><rect x="5" y="6" width="42" height="48" rx="10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        Square
+      </button>
+      <button class="face-btn" data-face="oval">
+        <svg width="52" height="60" viewBox="0 0 52 60"><ellipse cx="26" cy="30" rx="18" ry="27" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        Oval
+      </button>
+      <button class="face-btn" data-face="heart">
+        <svg width="52" height="60" viewBox="0 0 52 60"><path d="M6 16 Q26 2 46 16 Q46 38 26 56 Q6 38 6 16Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        Heart
+      </button>
+    </div>
+
+    <div class="face-result rv d2" id="faceResult">
+      <svg id="faceIllustration" width="120" height="120" viewBox="0 0 120 120" fill="none">
+        <ellipse id="fShape" cx="60" cy="60" rx="42" ry="50" stroke="#8fa3c4" stroke-width="2"/>
+        <g id="fGlasses" stroke="#5eead4" stroke-width="2.5">
+          <rect x="22" y="48" width="30" height="22" rx="4"/>
+          <rect x="68" y="48" width="30" height="22" rx="4"/>
+          <path d="M52 56 h16"/>
+        </g>
+      </svg>
+      <div>
+        <h3 id="frTitle">Round face → angular frames</h3>
+        <p id="frBody">Rectangular and square frames add definition and make the face appear longer and slimmer. Avoid small round frames — they echo the roundness.</p>
+        <div class="rec-frames" id="frChips">
+          <span class="rec-chip">Rectangle</span><span class="rec-chip">Square</span><span class="rec-chip">Wayfarer</span><span class="rec-chip">Clubmaster</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- journey -->
+    <div class="journey">
+      <div class="j-step rv"><div class="num">01</div><h3>Computerised eye test</h3><p>20–30 minutes, painless, precise. Auto-refractor plus a full subjective check by our optometrist.</p><span class="tag">Free with glasses · ₹200 standalone</span></div>
+      <div class="j-step rv"><div class="num">02</div><h3>Frame styling session</h3><p>We shortlist frames for your face shape, skin tone and lifestyle — from Ray-Ban icons to featherweight rimless.</p><span class="tag">No rush, no pressure</span></div>
+      <div class="j-step rv"><div class="num">03</div><h3>Lens engineering</h3><p>Index, coating and design matched to your prescription and screen hours. ZEISS and Crizal options explained in plain language.</p><span class="tag">ZEISS authorised</span></div>
+      <div class="j-step rv"><div class="num">04</div><h3>Fitting & lifetime care</h3><p>Single vision often same-day. Free adjustments for life, 1-year frame warranty, free city delivery over ₹1500.</p><span class="tag">Same-day possible</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT LENSES ═══════════ -->
+<section id="contacts">
+  <div class="wrap">
+    <div class="rv"><span class="kicker">Chapter 07 — Beyond Frames</span>
+    <h2 class="title">Contact lenses, <em>fitted properly.</em></h2>
+    <p class="sub">A contact lens is a medical device sitting on your cornea — the fit matters as much as the power. We measure curvature, trial the lens, and teach first-timers hands-on.</p></div>
+
+    <div class="brand-grid">
+      <div class="bcard rv"><span class="tier">Freshest · Zero care</span><h3>Daily Disposables</h3><p>A sterile new pair every morning, binned every night. No solutions, no cases, no protein buildup.</p><div class="edu"><b>Best for:</b> occasional wearers, sports days, travel, dry-ish eyes.</div></div>
+      <div class="bcard rv d1"><span class="tier">Everyday · Economical</span><h3>Monthly Lenses</h3><p>One pair per month with nightly cleaning. The workhorse choice for daily wearers — modern silicone hydrogels breathe 5× more oxygen than older materials.</p><div class="edu"><b>Best for:</b> full-time wear on a budget.</div></div>
+      <div class="bcard rv d2"><span class="tier">Astigmatism · Precision</span><h3>Toric Lenses</h3><p>Cylindrical power built into a lens that self-orients on every blink. Yes — astigmatism can wear contacts.</p><div class="edu"><b>Did you know?</b> A tiny ballast keeps a toric lens rotated to the exact axis of your prescription.</div></div>
+    </div>
+
+    <div class="care-grid">
+      <div class="care-col do rv">
+        <h3>✓ The rituals</h3>
+        <ul>
+          <li><b>Wash & dry hands</b> — before every insert and removal, no exceptions.</li>
+          <li><b>Rub-and-rinse</b> — monthlies get 10 seconds of rubbing in fresh solution nightly.</li>
+          <li><b>Fresh solution daily</b> — and a new case every 3 months.</li>
+          <li><b>Glasses as backup</b> — eyes need lens-free hours every day.</li>
+        </ul>
+      </div>
+      <div class="care-col dont rv d1">
+        <h3>✕ The sins</h3>
+        <ul>
+          <li><b>Never water</b> — tap water, pools and showers carry microbes that love corneas.</li>
+          <li><b>Never sleep in them</b> — unless your lens is explicitly approved for it.</li>
+          <li><b>Never top up solution</b> — yesterday's solution is spent. Dump it.</li>
+          <li><b>Never push past the date</b> — a monthly is 30 days, not "until it feels off".</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ BRANDS ═══════════ -->
+<section id="brands">
+  <div class="wrap">
+    <div class="rv"><span class="kicker">Chapter 08 — The House Collection</span>
+    <h2 class="title">Curated brands, <em>honest guidance.</em></h2>
+    <p class="sub">Every brand here earns its shelf. Hover a card — each one teaches you something.</p></div>
+
+    <div class="brand-grid">
+      <div class="bcard rv"><span class="tier">Optics · Germany</span><h3>ZEISS</h3><p>175 years of precision optics — the same house whose glass flies on NASA missions and sits in cinema lenses.</p><div class="edu"><b>Did you know?</b> ZEISS DuraVision Platinum is ~3× more scratch-resistant than a standard hard coat.</div></div>
+      <div class="bcard rv d1"><span class="tier">Coatings · Essilor</span><h3>Crizal</h3><p>The world's most-worn anti-reflective coating. Clarity, smudge resistance and UV protection in one stack.</p><div class="edu"><b>Did you know?</b> Crizal's E-SPF rating measures UV protection from the <em>back</em> of the lens too.</div></div>
+      <div class="bcard rv d2"><span class="tier">Icons · Since 1937</span><h3>Ray-Ban</h3><p>The Aviator was engineered for US pilots; the Wayfarer changed fashion forever. Originals, not lookalikes.</p><div class="edu"><b>Did you know?</b> G-15 green lenses transmit exactly 15% of light — tuned for pilots' eyes.</div></div>
+      <div class="bcard rv"><span class="tier">Performance · Sport</span><h3>Oakley</h3><p>Impact-rated frames and High Definition Optics for riders, athletes and anyone hard on their gear.</p><div class="edu"><b>Did you know?</b> Oakley's Plutonite lens material blocks 100% of UV by itself — no coating needed.</div></div>
+      <div class="bcard rv d1"><span class="tier">India · Everyday</span><h3>Titan Eyeplus</h3><p>India's most trusted eyewear house — dependable quality, wide range, honest pricing.</p><div class="edu"><b>Good to know:</b> excellent progressive-lens packages for first-time bifocal upgraders.</div></div>
+      <div class="bcard rv d2"><span class="tier">Youth · Value</span><h3>Vincent Chase & Fastrack</h3><p>Trend-first designs at friendly prices — plus solid budget frames for backups and kids.</p><div class="edu"><b>Good to know:</b> a ₹1500 frame with a great lens beats a ₹15000 frame with a poor one.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FINALE ═══════════ -->
+<section class="finale">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker" style="justify-content:center">Your move</span>
+      <h2>Now that you know the science,<br><em>come feel the craft.</em></h2>
+      <p class="sub" style="text-align:center">Shop No 09, GK Complex, MSK Mill Road, SVP Chowk, Kalaburagi · Open every day 10am–10pm</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-wa" href="https://wa.me/919449060045?text=Hi%20City%20Opticals%2C%20I%27d%20like%20to%20book%20an%20eye%20test." target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.06L2 22l5.06-1.33A10 10 0 1 0 12 2z"/></svg>
+          Book on WhatsApp
+        </a>
+        <a class="btn btn-gold" href="https://www.google.com/maps/place/CITY+OPTICALS/@17.3200035,76.8260454,17z/" target="_blank" rel="noopener">Get Directions</a>
+        <a class="btn btn-line" href="tel:+919449060045">+91 94490 60045</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px">
+          <svg width="30" height="30" viewBox="0 0 40 40" fill="none"><circle cx="12" cy="20" r="8" stroke="#5eead4" stroke-width="2"/><circle cx="28" cy="20" r="8" stroke="#e8c07a" stroke-width="2"/></svg>
+          CITY OPTICALS
+        </div>
+        <p style="color:var(--mist);font-weight:300;max-width:340px;font-size:.95rem">Your neighbourhood eyewear & eye-care specialists. Where German optics meet Kalaburagi hospitality.</p>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <a class="fl" href="#anatomy">Lens anatomy</a>
+        <a class="fl" href="#coatings">Coating science</a>
+        <a class="fl" href="#thickness">Thickness lab</a>
+        <a class="fl" href="#designs">Lens designs</a>
+        <a class="fl" href="#lightlab">Light lab</a>
+        <a class="fl" href="#frames">Frame finder</a>
+        <a class="fl" href="#contacts">Contact lenses</a>
+      </div>
+      <div>
+        <h4>Reach us</h4>
+        <a class="fl" href="tel:+919449060045">+91 94490 60045</a>
+        <a class="fl" href="https://wa.me/919449060045" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="fl" href="https://www.google.com/maps/place/CITY+OPTICALS/@17.3200035,76.8260454,17z/" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 City Opticals, Kalaburagi</span>
+      <span>Open 7 days · 10:00 – 22:00 IST</span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/919449060045?text=Hi%20City%20Opticals!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.8-.9-2.1-1-.28-.1-.48-.15-.68.15-.2.3-.78 1-.96 1.2-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.67-2.09-.18-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.24-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.8-.74 2.05-1.45.25-.7.25-1.31.18-1.44-.08-.13-.28-.2-.58-.35z"/><path d="M12 2a10 10 0 0 0-8.6 15.06L2 22l5.06-1.33A10 10 0 1 0 12 2zm0 18.2c-1.5 0-2.98-.4-4.27-1.16l-.3-.18-3 .79.8-2.93-.2-.31A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<script>
+/* ── scroll progress + nav ── */
+const prog=document.getElementById('progress'),nav=document.getElementById('nav');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  nav.classList.toggle('solid',h.scrollTop>40);
+},{passive:true});
+
+/* ── starfield canvas ── */
+const cv=document.getElementById('stars'),cx=cv.getContext('2d');
+let W,H,stars=[],mx=0,my=0;
+function sizeCv(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;
+  stars=Array.from({length:Math.min(140,W/12)},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.9+.1,r:Math.random()*1.6+.4,tw:Math.random()*Math.PI*2}))}
+sizeCv();addEventListener('resize',sizeCv);
+addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
+(function draw(t){
+  cx.clearRect(0,0,W,H);
+  for(const s of stars){
+    const a=.25+.55*Math.abs(Math.sin(t/1400+s.tw));
+    const px=s.x+mx*40*s.z*devicePixelRatio,py=s.y+my*40*s.z*devicePixelRatio;
+    cx.beginPath();cx.arc(px,py,s.r*devicePixelRatio*s.z,0,7);
+    cx.fillStyle=s.z>.7?`rgba(94,234,212,${a})`:`rgba(160,185,230,${a*.8})`;cx.fill();
+  }
+  requestAnimationFrame(draw);
+})(0);
+
+/* ── reveal observer ── */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ── counters ── */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,end=+el.dataset.count;let t0;
+  (function step(ts){t0??=ts;const p=Math.min((ts-t0)/1200,1);
+    el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(performance.now());
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ── exploded lens layers on scroll ── */
+const lz=document.getElementById('lz');
+new IntersectionObserver(es=>es.forEach(e=>lz.classList.toggle('on',e.isIntersecting)),{threshold:.45}).observe(lz);
+
+/* ── glare comparison slider ── */
+const gl=document.getElementById('glare');
+function setCut(clientX){
+  const r=gl.getBoundingClientRect();
+  const p=Math.min(96,Math.max(4,(clientX-r.left)/r.width*100));
+  gl.style.setProperty('--cut',p+'%');
+  gl.querySelector('.gl-coated').style.clipPath=`inset(0 0 0 ${p}%)`;
+  gl.querySelector('.gl-handle').style.left=p+'%';
+}
+let drag=false;
+gl.addEventListener('pointerdown',e=>{drag=true;gl.setPointerCapture(e.pointerId);setCut(e.clientX)});
+gl.addEventListener('pointermove',e=>drag&&setCut(e.clientX));
+gl.addEventListener('pointerup',()=>drag=false);
+
+/* ── thickness lab ── */
+const shapes=document.getElementById('lensShape'),edgeOut=document.getElementById('edgeOut'),
+      pwOut=document.getElementById('pwOut'),saveOut=document.getElementById('saveOut'),
+      pw=document.getElementById('power'),tabs=document.getElementById('idxTabs');
+let idx=1.50;
+const BASE=1.50;
+function edgeMM(power,index){ // illustrative model
+  return +(1.2 + power*power*0.32*(BASE/index)*(1.586/index)).toFixed(1);
+}
+function drawLens(){
+  const p=+pw.value, e=edgeMM(p,idx), eStd=edgeMM(p,BASE);
+  // map edge mm → px half-thickness (clamped)
+  const t=Math.min(88,8+e*7);
+  const cxm=150, top=40, bot=240;
+  // minus lens: thin center, thick edges — concave front & back
+  const d=`M ${cxm-t} ${top} C ${cxm-t*0.15} ${top+55}, ${cxm-t*0.15} ${bot-55}, ${cxm-t} ${bot}
+           L ${cxm+t} ${bot} C ${cxm+t*0.15} ${bot-55}, ${cxm+t*0.15} ${top+55}, ${cxm+t} ${top} Z`;
+  shapes.setAttribute('d',d);
+  edgeOut.textContent=e.toFixed(1)+' mm';
+  pwOut.textContent='-'+p.toFixed(1)+' D';
+  saveOut.textContent = idx===BASE ? '—' : '-'+Math.round((1-e/eStd)*100)+'% thinner';
+}
+tabs.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  tabs.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');idx=+b.dataset.idx;drawLens();
+});
+pw.addEventListener('input',drawLens);
+drawLens();
+
+/* ── face shape finder ── */
+const FACES={
+  round:{t:'Round face → angular frames',b:'Rectangular and square frames add definition and make the face appear longer and slimmer. Avoid small round frames — they echo the roundness.',c:['Rectangle','Square','Wayfarer','Clubmaster'],rx:42,ry:44,glass:'rect'},
+  square:{t:'Square face → soft curves',b:'Round and oval frames soften a strong jawline. Rimless and semi-rimless also balance angular features beautifully.',c:['Round','Oval','Aviator','Rimless'],rx:44,ry:46,glass:'round'},
+  oval:{t:'Oval face → almost anything',b:'The lucky shape — balanced proportions carry nearly every style. Keep frame width equal to face width and experiment freely.',c:['Wayfarer','Aviator','Round','Cat-eye'],rx:38,ry:50,glass:'rect'},
+  heart:{t:'Heart face → balance the width',b:'Wider at the brow, narrower at the chin — bottom-heavy or rimless frames and gentle aviators restore balance. Avoid oversized tops.',c:['Aviator','Rimless','Oval','Light metal'],rx:40,ry:48,glass:'round'}
+};
+const fBtns=document.getElementById('faceBtns'),fShape=document.getElementById('fShape'),fG=document.getElementById('fGlasses');
+fBtns.addEventListener('click',e=>{
+  const b=e.target.closest('.face-btn');if(!b)return;
+  fBtns.querySelectorAll('.face-btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const f=FACES[b.dataset.face];
+  document.getElementById('frTitle').textContent=f.t;
+  document.getElementById('frBody').textContent=f.b;
+  document.getElementById('frChips').innerHTML=f.c.map(x=>`<span class="rec-chip">${x}</span>`).join('');
+  fShape.setAttribute('rx',f.rx);fShape.setAttribute('ry',f.ry);
+  fG.innerHTML=f.glass==='round'
+    ?'<circle cx="38" cy="59" r="13" fill="none"/><circle cx="82" cy="59" r="13" fill="none"/><path d="M51 59 h18"/>'
+    :'<rect x="22" y="48" width="30" height="22" rx="4" fill="none"/><rect x="68" y="48" width="30" height="22" rx="4" fill="none"/><path d="M52 56 h16"/>';
+});
+
+/* ── lens designs zones ── */
+const DES={
+  sv:{label:'SINGLE VISION · ONE POWER EDGE TO EDGE',show:['z-dist'],
+    t1:'One power, everywhere',p1:'The whole lens carries a single prescription — for distance, or for reading. Simple, crisp, and the widest possible field of view.',
+    t2:'Best for',p2:'Under-40 eyes, first glasses, dedicated computer or reading pairs.',
+    t3:'Our fitting note',p3:'Even a simple lens deserves exact centration — we measure your pupillary distance digitally, never by guess.'},
+  bf:{label:'BIFOCAL · VISIBLE READING SEGMENT',show:['z-dist','z-seg'],
+    t1:'Two powers, one line',p1:'Distance on top, a visible half-moon reading segment below. Instant near focus with a hard boundary — and the classic "jump" as your eye crosses the line.',
+    t2:'Best for',p2:'Long-time bifocal wearers who love the wide, stable reading area and don\'t mind the visible line.',
+    t3:'Honest trade-off',p3:'No intermediate zone — arm\'s-length screens sit in a blur gap. That\'s exactly what progressives solved.'},
+  pg:{label:'PROGRESSIVE · SEAMLESS POWER CORRIDOR',show:['z-dist','z-mid','z-near','z-corridor'],
+    t1:'Three zones, zero lines',p1:'Power flows smoothly from distance at the top through intermediate to full reading power at the bottom — invisible to everyone but you.',
+    t2:'Best for',p2:'Most 40+ eyes today. ZEISS SmartLife and Essilor Varilux designs adapt the corridor to how you actually move your eyes.',
+    t3:'The adaptation week',p3:'Your brain needs 3–7 days to learn the corridor. We fit, align and re-check free until it feels like your own eyes.'}
+};
+const desTabs=document.getElementById('desTabs');
+desTabs.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  desTabs.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const d=DES[b.dataset.des];
+  document.querySelectorAll('#zoneSVG .zn').forEach(z=>{z.style.opacity=d.show.some(c=>z.classList.contains(c))?1:0});
+  document.getElementById('znLabel').textContent=d.label;
+  dT1.textContent=d.t1;dP1.textContent=d.p1;dT2.textContent=d.t2;dP2.textContent=d.p2;dT3.textContent=d.t3;dP3.textContent=d.p3;
+});
+
+/* ── light lab: blue / photochromic / polarized ── */
+function wireSwitch(swId,cardId,stateId,cls){
+  const sw=document.getElementById(swId),card=document.getElementById(cardId),st=document.getElementById(stateId);
+  const flip=()=>{const on=sw.classList.toggle('on');card.classList.toggle(cls,on);
+    st.textContent=on?'ON':'OFF';sw.setAttribute('aria-checked',on)};
+  sw.addEventListener('click',flip);
+  sw.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
+}
+wireSwitch('blueSw','blueCard','blueState','filtered');
+wireSwitch('polSw','polCard','polState','pol');
+const sunSlider=document.getElementById('sunSlider'),pcTint=document.getElementById('pcTint'),pcSun=document.getElementById('pcSun');
+sunSlider.addEventListener('input',()=>{
+  const v=sunSlider.value/100;
+  pcTint.style.opacity=v*.82;
+  pcSun.style.transform=`scale(${1+v*.35})`;
+  pcSun.style.filter=`drop-shadow(0 0 ${v*14}px rgba(232,192,122,.9))`;
+});
+
+/* ── magnetic cursor glow on brand cards ── */
+document.querySelectorAll('.bcard').forEach(c=>{
+  c.addEventListener('pointermove',e=>{
+    const r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+</script>
+</body>
+</html>
