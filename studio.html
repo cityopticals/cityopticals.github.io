@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>City Opticals — Brand Content Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--void:#05070d;--deep:#0a0f1c;--panel:#0e1626;--line:rgba(140,170,220,.14);--line2:rgba(140,170,220,.26);
+--ice:#eaf2ff;--mist:#8fa3c4;--dim:#5a6d8f;--cyan:#5eead4;--gold:#e8c07a;--wa:#25d366;
+--serif:'Fraunces',Georgia,serif;--sans:'Outfit',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--void);color:var(--ice);font-family:var(--sans);display:flex;min-height:100vh}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:var(--void)}::-webkit-scrollbar-thumb{background:#1c2a44;border-radius:9px}
+aside{width:290px;flex:0 0 290px;border-right:1px solid var(--line);padding:24px 18px;overflow-y:auto;height:100vh;position:sticky;top:0;background:var(--deep)}
+.brandhead{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.06em;font-size:.95rem;margin-bottom:6px}
+.tagline{font-size:.72rem;color:var(--dim);letter-spacing:.18em;text-transform:uppercase;margin-bottom:24px}
+.tabs{display:flex;gap:6px;margin-bottom:18px}
+.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--mist);font:600 .8rem var(--sans);cursor:pointer;letter-spacing:.06em}
+.tabs button.on{background:rgba(94,234,212,.1);border-color:var(--cyan);color:var(--cyan)}
+.clist{display:flex;flex-direction:column;gap:6px}
+.citem{padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(14,22,38,.5);cursor:pointer;transition:.25s}
+.citem:hover{border-color:var(--line2);transform:translateX(3px)}
+.citem.on{border-color:var(--cyan);background:rgba(94,234,212,.08)}
+.citem b{display:block;font-size:.88rem;font-weight:600;line-height:1.35}
+.citem span{font-size:.7rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+main{flex:1;padding:28px 34px;overflow-y:auto;height:100vh}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.bar h1{font-family:var(--serif);font-weight:500;font-size:1.5rem;flex:1;min-width:220px}
+.seg{display:flex;gap:5px;background:var(--panel);padding:5px;border-radius:12px;border:1px solid var(--line)}
+.seg button{padding:9px 15px;border-radius:8px;border:0;background:transparent;color:var(--mist);font:600 .8rem var(--sans);cursor:pointer}
+.seg button.on{background:rgba(94,234,212,.14);color:var(--cyan)}
+.btn{padding:11px 20px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--ice);font:600 .85rem var(--sans);cursor:pointer;transition:.25s}
+.btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn.pri{background:var(--cyan);color:#04211b;border-color:var(--cyan)}
+.btn.pri:hover{filter:brightness(1.08)}
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:18px}
+.sw{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);transition:.25s;position:relative}
+.sw:hover{border-color:var(--cyan);transform:translateY(-4px)}
+.sw canvas{width:100%;display:block}
+.sw .meta{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;font-size:.72rem;color:var(--dim);letter-spacing:.08em;border-top:1px solid var(--line)}
+.sw .meta button{background:none;border:0;color:var(--cyan);font:600 .72rem var(--sans);cursor:pointer;letter-spacing:.06em}
+.hint{color:var(--dim);font-size:.82rem;margin-bottom:18px;line-height:1.6}
+/* script view */
+.script{max-width:820px}
+.sblock{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--panel);margin-bottom:14px}
+.sblock h3{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.sblock p{color:var(--mist);font-weight:300;line-height:1.7;font-size:.95rem}
+.sblock .big{font-family:var(--serif);font-size:1.35rem;color:var(--ice);font-weight:500;line-height:1.35}
+.sblock ol{margin-left:18px;color:var(--mist);font-weight:300;line-height:1.9;font-size:.95rem}
+.sblock ol b{color:var(--ice);font-weight:600}
+.kn{color:var(--gold);font-size:1.02rem;line-height:1.8}
+.tagbox{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.tagbox span{font-size:.78rem;padding:5px 11px;border-radius:99px;background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.25);color:var(--cyan)}
+.copy{float:right;background:none;border:1px solid var(--line2);color:var(--mist);border-radius:8px;padding:5px 11px;font:600 .7rem var(--sans);cursor:pointer}
+.copy:hover{border-color:var(--cyan);color:var(--cyan)}
+@media(max-width:860px){body{flex-direction:column}aside{width:100%;flex:none;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:22px 18px;height:auto}}
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="brandhead">
+    <svg width="26" height="26" viewBox="0 0 40 40" fill="none"><circle cx="12" cy="20" r="8" stroke="#5eead4" stroke-width="2.4"/><circle cx="28" cy="20" r="8" stroke="#e8c07a" stroke-width="2.4"/><path d="M20.3 20h-.6" stroke="#eaf2ff" stroke-width="2.4"/></svg>
+    CITY OPTICALS
+  </div>
+  <div class="tagline">Brand Content Studio</div>
+  <div class="tabs">
+    <button id="tabC" class="on">Carousels</button>
+    <button id="tabR">Reel Scripts</button>
+  </div>
+  <div class="clist" id="clist"></div>
+</aside>
+
+<main>
+  <div class="bar">
+    <h1 id="deckTitle">—</h1>
+    <div class="seg" id="fmt">
+      <button data-w="1080" data-h="1080" class="on">1:1 Post</button>
+      <button data-w="1080" data-h="1350">4:5 Reach</button>
+      <button data-w="1080" data-h="1920">9:16 Story</button>
+    </div>
+    <button class="btn pri" id="dlAll">Download all slides</button>
+  </div>
+  <p class="hint" id="hint">Slides render at full export resolution. Click any slide to download it as a PNG — post them in order as an Instagram carousel, or one at a time on WhatsApp Status.</p>
+  <div class="slides" id="slides"></div>
+  <div class="script" id="script" style="display:none"></div>
+</main>
+
+<script>
+/* ═══════════ BRAND ═══════════ */
+const B={void:'#05070d',deep:'#0a0f1c',ice:'#eaf2ff',mist:'#9fb3cf',dim:'#5a6d8f',cyan:'#5eead4',gold:'#e8c07a',violet:'#8b9dff'};
+const PHONE='+91 94490 60045', HANDLE='@cityopticals', ADDR='MSK Mill Road, SVP Chowk, Kalaburagi';
+
+/* ═══════════ CONTENT LIBRARY ═══════════
+   cover  : {t:'', sub:''}
+   step   : {n:'01', h:'', b:''}
+   quote  : {q:'', by:''}
+   cta    : auto
+   *word* = accent colour                                        */
+const DECKS=[
+{id:'layers',cat:'Lens Science',title:'Your lens has 7 layers',accent:B.cyan,
+ slides:[
+  {type:'cover',t:'Your lens isn\'t glass.\nIt\'s a *7-layer instrument.*',sub:'Swipe to see what\'s actually on your lenses →'},
+  {type:'step',n:'01',h:'Anti-smudge top coat',b:'An invisible oleophobic film. Fingerprints, dust and water slide off instead of sticking — the reason a premium lens wipes clean in one pass.'},
+  {type:'step',n:'02',h:'Anti-reflective stack',b:'Nano-thin layers tuned to cancel reflections by interference. The heart of *Crizal* and *ZEISS DuraVision* — up to 99% light transmission.'},
+  {type:'step',n:'03',h:'UV filter to 400nm',b:'Blocks ultraviolet from the front *and the back* surface. Your everyday lenses become daily sunscreen for your eyes.'},
+  {type:'step',n:'04',h:'Hard coat + substrate',b:'Quartz-like armour over the optical core that carries your exact prescription — surfaced to a tolerance finer than a human hair.'},
+  {type:'quote',q:'Most people pay for the frame.\nThe *science* is in the lens.',by:''},
+  {type:'cta'}]},
+
+{id:'thick',cat:'Lens Science',title:'Why is my lens so thick?',accent:B.gold,
+ slides:[
+  {type:'cover',t:'Why is my lens\n*so thick?*',sub:'It\'s not your power. It\'s one number nobody explained to you →'},
+  {type:'step',n:'',h:'The number is called INDEX',b:'It measures how efficiently the material bends light. Higher index = same power, *far thinner lens.* Same prescription, completely different look.'},
+  {type:'step',n:'1.50',h:'Standard',b:'Perfectly fine up to about ±2.00. Beyond that the edges thicken fast and start showing outside the frame.'},
+  {type:'step',n:'1.60',h:'Thin — MR-8',b:'The sweet spot we fit most often. Roughly *20% thinner,* tougher than standard, and safe to drill for rimless frames.'},
+  {type:'step',n:'1.74',h:'Ultra thin',b:'For strong prescriptions, ±5.00 and beyond. Your −7 stops announcing itself from across the room.'},
+  {type:'quote',q:'Same power.\n*Half the thickness.*\nAsk for the index.',by:''},
+  {type:'cta'}]},
+
+{id:'ar',cat:'Coatings',title:'Night driving & AR coating',accent:B.cyan,
+ slides:[
+  {type:'cover',t:'Headlights look like\n*starbursts?*',sub:'Your lenses are missing one layer →'},
+  {type:'step',n:'',h:'That glare is reflection',b:'Light bounces off the lens surface instead of passing through it. At night, every streetlamp and headlight becomes a halo, a streak, a distraction.'},
+  {type:'step',n:'',h:'Anti-reflective coating fixes it',b:'Multiple nano-layers cancel those reflections by interference — letting up to *99% of light* reach your eye instead of scattering across the lens.'},
+  {type:'step',n:'',h:'What you actually feel',b:'Sharper night driving. Less eye fatigue after long screen days. And people see *your eyes* in photos, not two white discs.'},
+  {type:'step',n:'',h:'Ask for these by name',b:'*Crizal Sapphire* from Essilor. *ZEISS DuraVision Platinum UV* — around 3× more scratch-resistant than a standard hard coat.'},
+  {type:'quote',q:'If you drive at night\nwithout AR coating,\nyou\'re *working harder* to see.',by:''},
+  {type:'cta'}]},
+
+{id:'designs',cat:'Lens Science',title:'Single vs Bifocal vs Progressive',accent:B.violet,
+ slides:[
+  {type:'cover',t:'After 40, your arms\nget *too short.*',sub:'Three lens designs, honestly compared →'},
+  {type:'step',n:'01',h:'Single Vision',b:'One power across the whole lens — for distance, or for reading. Simplest design, widest field of view, lowest cost.'},
+  {type:'step',n:'02',h:'Bifocal',b:'Distance on top, a *visible* half-moon reading segment below. Wide, stable reading area — but a visible line, and no zone for arm\'s-length screens.'},
+  {type:'step',n:'03',h:'Progressive',b:'Power flows smoothly from distance through intermediate to reading. *No lines.* Nobody can tell — and your laptop finally has a zone.'},
+  {type:'step',n:'',h:'The honest part',b:'Progressives need 3–7 days for your brain to learn the corridor. We fit, align and re-check *free* until they feel like your own eyes.'},
+  {type:'cta'}]},
+
+{id:'blue',cat:'Myth Busting',title:'Blue light: the honest truth',accent:B.violet,
+ slides:[
+  {type:'cover',t:'Is blue-light\ncoating a *scam?*',sub:'An optician\'s honest answer →'},
+  {type:'step',n:'',h:'The overclaim',b:'No, blue light from your phone will not blind you. Anyone selling it as a medical emergency is overselling — and we won\'t.'},
+  {type:'step',n:'',h:'What is real',b:'Short-wavelength light *scatters more* inside the eye. Over an 8-hour screen day that scatter contributes to strain, and it affects sleep signalling at night.'},
+  {type:'step',n:'',h:'So who should buy it?',b:'Heavy screen users, night workers, students. If you\'re on a screen under 3 hours a day, put that money into *better AR coating* instead.'},
+  {type:'step',n:'',h:'If you do want it',b:'*Crizal Prevencia* or *ZEISS BlueGuard.* Both trim the harsh band while keeping colours honest — no yellow cast on your face.'},
+  {type:'quote',q:'We\'d rather sell you\nthe *right* lens\nthan the expensive one.',by:''},
+  {type:'cta'}]},
+
+{id:'lightlab',cat:'Coatings',title:'Photochromic vs Polarized',accent:B.gold,
+ slides:[
+  {type:'cover',t:'Photochromic or\n*Polarized?*',sub:'They solve completely different problems →'},
+  {type:'step',n:'',h:'Photochromic = one pair, everywhere',b:'UV-reactive molecules darken the lens in sunlight and fade back indoors. *ZEISS PhotoFusion X* and *Transitions GEN S* do it in seconds.'},
+  {type:'step',n:'',h:'Polarized = kills surface glare',b:'A film that physically blocks horizontal glare bouncing off water, glass and asphalt. Drivers and anglers never go back.'},
+  {type:'step',n:'',h:'The catch nobody mentions',b:'Photochromics darken from *UV* — so most barely activate inside a car, because your windscreen already blocks UV.'},
+  {type:'step',n:'',h:'So which one?',b:'Daily all-round wear → *photochromic.* Long highway driving, water, cricket → *polarized sunglasses* as a dedicated second pair.'},
+  {type:'cta'}]},
+
+{id:'budget',cat:'Myth Busting',title:'You bought your glasses backwards',accent:B.gold,
+ slides:[
+  {type:'cover',t:'You bought your\nglasses *backwards.*',sub:'The mistake almost everyone makes →'},
+  {type:'step',n:'',h:'Where the money usually goes',b:'₹15,000 on a designer frame. Then the cheapest possible lens dropped into it, because the budget is already gone.'},
+  {type:'step',n:'',h:'But think about it',b:'You never look *at* your frame. You look *through* your lenses — every waking second, all day, every day.'},
+  {type:'quote',q:'A ₹1,500 frame with a\n*great lens* beats a ₹15,000\nframe with a poor one.',by:'— every honest optician'},
+  {type:'step',n:'',h:'The fix',b:'Split your budget the other way round. Get the *index and coating* right first, then pick the nicest frame the rest allows.'},
+  {type:'cta'}]},
+
+{id:'face',cat:'Frames',title:'Face shape → frame guide',accent:B.cyan,
+ slides:[
+  {type:'cover',t:'The one frame rule:\n*contrast beats match.*',sub:'Find your face shape →'},
+  {type:'step',n:'',h:'Round face → angular frames',b:'Rectangle, square, wayfarer, clubmaster. They add definition and make the face read longer and slimmer. Avoid small round frames — they echo the roundness.'},
+  {type:'step',n:'',h:'Square face → soft curves',b:'Round, oval, aviator, rimless. Curves soften a strong jawline and balance angular features beautifully.'},
+  {type:'step',n:'',h:'Oval face → almost anything',b:'The lucky shape. Keep frame width equal to face width and experiment freely — wayfarers, aviators, cat-eye all work.'},
+  {type:'step',n:'',h:'Heart face → balance the width',b:'Wider at the brow, narrower at the chin. Bottom-heavy frames, rimless and gentle aviators restore balance. Avoid oversized tops.'},
+  {type:'cta'}]},
+
+{id:'contacts',cat:'Contact Lenses',title:'4 rules that save your eyes',accent:B.cyan,
+ slides:[
+  {type:'cover',t:'Contact lenses:\n*4 rules* that\nsave your eyes.',sub:'Please read before your next pair →'},
+  {type:'step',n:'01',h:'Never water. Ever.',b:'Tap water, pools, showers. They carry microbes that *love* corneas — including one that causes permanent damage. Solution only.'},
+  {type:'step',n:'02',h:'Never sleep in them',b:'Unless your specific lens is approved for overnight wear. Your cornea takes oxygen from the air — closed eyes plus a lens starves it.'},
+  {type:'step',n:'03',h:'Never top up old solution',b:'Yesterday\'s solution is spent — its disinfectant is used up. Dump it, rinse the case, refill fresh. Every single night.'},
+  {type:'step',n:'04',h:'A monthly is 30 days',b:'Not "until it feels off." Mark the date. And keep glasses as backup — your eyes need lens-free hours every day.'},
+  {type:'cta'}]},
+
+{id:'myths',cat:'Myth Busting',title:'5 glasses myths',accent:B.violet,
+ slides:[
+  {type:'cover',t:'5 things about glasses\nthat are *simply untrue.*',sub:'Number 3 costs people real money →'},
+  {type:'step',n:'01',h:'"Glasses weaken your eyes"',b:'False. Your prescription changes with age and genetics — not because you wore the correction you needed. Avoiding glasses just means straining.'},
+  {type:'step',n:'02',h:'"Carrots fix eyesight"',b:'Half true. Vitamin A prevents deficiency-related night blindness. It will not undo myopia. No food will re-shape your eyeball.'},
+  {type:'step',n:'03',h:'"Expensive frame = better vision"',b:'False, and it costs people the most. Vision quality lives in the *lens* — its index, design and coating. The frame just holds it.'},
+  {type:'step',n:'04',h:'"Sitting close ruins eyes"',b:'False. Kids sit close *because* they\'re short-sighted — it\'s a symptom, not the cause. If your child sits close, book a test.'},
+  {type:'step',n:'05',h:'"You only need a test when it blurs"',b:'False. Eye tests catch pressure and retinal changes long before you notice anything. Every 1–2 years, blur or no blur.'},
+  {type:'cta'}]}
+];
+
+/* ═══════════ REEL SCRIPTS ═══════════ */
+const SCRIPTS={
+layers:{hook:'"There are seven layers on your lens. You paid for maybe three."',
+ shots:['<b>0–2s</b> — Extreme close-up: lens rotating under light, coating rainbow shimmer visible. No talking.','<b>2–6s</b> — You holding two lenses to camera, one coated one not. Tilt both under a lamp.','<b>6–14s</b> — Cut to lens edging machine cutting. Overlay text naming each layer as it appears.','<b>14–22s</b> — Straight to camera: the AR + UV line.','<b>22–28s</b> — Final glasses cleaned, placed on counter. Logo end-card.'],
+ vo:'ನಿಮ್ಮ ಕನ್ನಡಕದ ಗಾಜಿನಲ್ಲಿ ಏಳು ಪದರಗಳಿವೆ. ಆದರೆ ನೀವು ಬಹುಶಃ ಮೂರಕ್ಕೆ ಮಾತ್ರ ಹಣ ಕೊಟ್ಟಿದ್ದೀರಿ.',
+ voEn:'Your lens has seven layers. You probably only paid for three.',
+ cap:'Your lens isn\'t glass — it\'s an instrument. 7 layers, explained in 30 seconds. Which one is missing from yours? 👓\n\n📍 MSK Mill Road, SVP Chowk, Kalaburagi\n📞 +91 94490 60045'},
+thick:{hook:'"Your lens is thick because of ONE number — and nobody told you."',
+ shots:['<b>0–2s</b> — Hold a thick −7 lens right up to the lens. Turn it slowly. Silence.','<b>2–5s</b> — Place a 1.74 lens of the same power beside it. Let the gap speak.','<b>5–12s</b> — Overhead shot, both lenses edge-on, calipers or a ruler between them.','<b>12–20s</b> — To camera: explain index in one breath.','<b>20–26s</b> — Customer wearing the thin pair, smiling. End-card.'],
+ vo:'ನಿಮ್ಮ ಗಾಜು ದಪ್ಪ ಇರೋದು ನಿಮ್ಮ ಪವರ್‌ನಿಂದ ಅಲ್ಲ — ಇಂಡೆಕ್ಸ್‌ನಿಂದ.',
+ voEn:'Your lens is thick because of the index, not your power.',
+ cap:'Same power. Half the thickness. The number nobody explains at the counter is called INDEX 👓\n\nAsk us about 1.60, 1.67 and 1.74 →\n📞 +91 94490 60045'},
+ar:{hook:'"This is what headlights look like without anti-reflective coating."',
+ shots:['<b>0–3s</b> — Night shot through an uncoated lens at a streetlight. Starbursts everywhere.','<b>3–6s</b> — Swap to a coated lens, same lamp, same framing. The glare vanishes.','<b>6–14s</b> — Split screen of both. Overlay: UNCOATED / AR COATED.','<b>14–22s</b> — To camera, in the shop: explain reflection vs transmission.','<b>22–28s</b> — Close-up of the coating shimmer. End-card.'],
+ vo:'ರಾತ್ರಿ ಡ್ರೈವಿಂಗ್ ಕಷ್ಟ ಆಗ್ತಿದೆಯಾ? ನಿಮ್ಮ ಗಾಜಿಗೆ ಒಂದು ಪದರ ಕಡಿಮೆ ಇದೆ.',
+ voEn:'Night driving feels hard? Your lens is missing one layer.',
+ cap:'Headlights shouldn\'t look like fireworks 🚗 This is anti-reflective coating, filmed through real lenses. Crizal & ZEISS DuraVision available in store.\n\n📞 +91 94490 60045'},
+designs:{hook:'"If your arms suddenly got too short — this video is for you."',
+ shots:['<b>0–3s</b> — Someone holding a phone at arm\'s length, squinting, moving it back and forth. Universally recognisable.','<b>3–8s</b> — Three lenses laid on a light box. Point to each.','<b>8–16s</b> — Animate/overlay the zones (use the website\'s diagram on a screen).','<b>16–24s</b> — To camera: the honest bit about the 3–7 day adaptation.','<b>24–30s</b> — Customer reading comfortably. End-card.'],
+ vo:'ನಲವತ್ತು ದಾಟಿದ ಮೇಲೆ ಹತ್ತಿರದ ದೃಷ್ಟಿ ಕಡಿಮೆ ಆಗುತ್ತೆ — ಇದು ಸಹಜ.',
+ voEn:'After 40, near vision fades. That\'s normal — and fixable.',
+ cap:'Single vision vs bifocal vs progressive — compared honestly, including the part most shops skip 👓\n\nFree re-checks until they feel right.\n📞 +91 94490 60045'},
+blue:{hook:'"Is blue-light coating a scam? An optician\'s honest answer."',
+ shots:['<b>0–3s</b> — You to camera, deadpan: state the question.','<b>3–8s</b> — Phone screen glowing on your face in a dark room.','<b>8–18s</b> — Talking head, shop background. Deliver the nuance — overclaim vs what\'s real.','<b>18–26s</b> — Hold up a Prevencia / BlueGuard lens, tilt to show the faint reflex.','<b>26–32s</b> — "Buy AR first." End-card.'],
+ vo:'ಬ್ಲೂ ಲೈಟ್ ಕೋಟಿಂಗ್ ಬೇಕಾ? ನಿಜ ಹೇಳ್ತೀನಿ — ಎಲ್ಲರಿಗೂ ಬೇಕಾಗಿಲ್ಲ.',
+ voEn:'Do you need blue-light coating? Honestly — not everyone does.',
+ cap:'We could oversell this. We won\'t. Here\'s who actually benefits from blue-light filtering — and who should spend that money on better AR coating instead 👓\n\n📞 +91 94490 60045'},
+lightlab:{hook:'"Photochromic or polarized? They fix completely different problems."',
+ shots:['<b>0–4s</b> — Photochromic lens on a windowsill, timelapse darkening in sun. Pure satisfaction.','<b>4–8s</b> — Polarized lens rotated in front of a glary surface — glare appears and disappears.','<b>8–16s</b> — Side by side outdoors. Overlay labels.','<b>16–24s</b> — To camera: the windscreen-UV catch.','<b>24–30s</b> — Both pairs on the counter. End-card.'],
+ vo:'ಫೋಟೋಕ್ರೋಮಿಕ್ ಬೇರೆ, ಪೋಲರೈಸ್ಡ್ ಬೇರೆ — ಎರಡೂ ಒಂದೇ ಅಲ್ಲ.',
+ voEn:'Photochromic and polarized are not the same thing.',
+ cap:'One darkens in sunlight. One kills glare. Most people buy the wrong one ☀️ Here\'s how to choose.\n\n📞 +91 94490 60045'},
+budget:{hook:'"You bought your glasses backwards."',
+ shots:['<b>0–2s</b> — Slam a designer frame on the counter. Hard cut.','<b>2–6s</b> — Slide a cheap lens next to it. Shake head.','<b>6–14s</b> — To camera: "you never look AT your frame, you look THROUGH your lens."','<b>14–22s</b> — Show a modest frame + premium lens combo, hold to light.','<b>22–28s</b> — End-card with the quote.'],
+ vo:'ಫ್ರೇಮ್‌ಗೆ ಹೆಚ್ಚು, ಗಾಜಿಗೆ ಕಡಿಮೆ — ಇದೇ ದೊಡ್ಡ ತಪ್ಪು.',
+ voEn:'Big budget on the frame, small on the lens — that\'s the mistake.',
+ cap:'A ₹1,500 frame with a great lens beats a ₹15,000 frame with a poor one. Every time. You look THROUGH the lens, not at the frame 👓\n\n📞 +91 94490 60045'},
+face:{hook:'"Stop matching your frames to your face. Contrast them."',
+ shots:['<b>0–3s</b> — Rapid jump-cut: one person, five frames, one per beat.','<b>3–10s</b> — Freeze on the best match. Overlay the face-shape name.','<b>10–20s</b> — Four quick face-shape cards with the recommended frame held up.','<b>20–26s</b> — Customer settles on the winner, genuine reaction.','<b>26–30s</b> — End-card: "Try 20 frames free."'],
+ vo:'ಮುಖದ ಆಕಾರಕ್ಕೆ ಹೊಂದಿಸಬೇಡಿ — ವಿರುದ್ಧವಾಗಿ ಆಯ್ಕೆ ಮಾಡಿ.',
+ voEn:'Don\'t match your face shape. Contrast it.',
+ cap:'Round face? Go angular. Square jaw? Go curved. The rule is contrast, not match 👓 Come try 20 frames — no pressure, no charge.\n\n📍 MSK Mill Road, Kalaburagi'},
+contacts:{hook:'"Four contact lens rules. Number one can cost you your cornea."',
+ shots:['<b>0–3s</b> — Lens on a fingertip, macro, perfectly lit.','<b>3–7s</b> — Tap running water. Big red X overlay. Sharp cut.','<b>7–18s</b> — Four fast cards, one rule each, with matching action.','<b>18–26s</b> — Correct routine: wash hands, rub, rinse, fresh case.','<b>26–32s</b> — End-card: "Fitted properly, in store."'],
+ vo:'ಕಾಂಟ್ಯಾಕ್ಟ್ ಲೆನ್ಸ್‌ಗೆ ನೀರು ಮುಟ್ಟಿಸಬೇಡಿ — ಎಂದಿಗೂ.',
+ voEn:'Never let water touch your contact lenses. Ever.',
+ cap:'4 rules we tell every contact lens wearer. Rule 1 is non-negotiable 👁️ A contact lens is a medical device — the fit matters as much as the power.\n\nProper fitting + first-timer training in store.\n📞 +91 94490 60045'},
+myths:{hook:'"Five things about glasses that are simply untrue."',
+ shots:['<b>0–2s</b> — You to camera holding up five fingers.','<b>2–20s</b> — Five fast cards, ~4s each. Myth in red strike-through, truth in cyan.','<b>20–26s</b> — Land hard on myth 3 (expensive frame ≠ better vision).','<b>26–32s</b> — "Book a test." End-card.'],
+ vo:'ಕನ್ನಡಕ ಹಾಕಿದರೆ ಕಣ್ಣು ದುರ್ಬಲ ಆಗುತ್ತೆ ಅಂತಾರೆ. ಅದು ಸುಳ್ಳು.',
+ voEn:'They say glasses weaken your eyes. That\'s false.',
+ cap:'No, glasses don\'t weaken your eyes. No, carrots won\'t fix your myopia. 5 myths, busted 👓\n\nFree eye test with every pair.\n📞 +91 94490 60045'}};
+
+const HASH=['#CityOpticals','#Kalaburagi','#Gulbarga','#ಕಲಬುರಗಿ','#EyeCare','#Optician','#ZEISS','#Crizal','#RayBan','#Eyewear','#LensScience','#OpticalShop','#KalaburagiShopping'];
+
+/* ═══════════ CANVAS RENDERER ═══════════ */
+let FMT={w:1080,h:1080}, CUR=DECKS[0], MODE='carousel';
+
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+
+/* parse *accent* markup into runs */
+function runs(s,base,acc){const out=[];s.split(/(\*[^*]+\*)/).forEach(p=>{if(!p)return;
+  out.push(p[0]==='*'&&p.slice(-1)==='*'?{t:p.slice(1,-1),c:acc}:{t:p,c:base})});return out}
+
+/* measure+draw run-based wrapped text; returns height */
+function drawRuns(c,rs,x,y,maxW,lh,font,align,draw){
+  c.font=font;let lines=[[]],lw=0;
+  rs.forEach(r=>r.t.split(/(\s+|\n)/).forEach(w=>{
+    if(w==='\n'){lines.push([]);lw=0;return} if(!w)return;
+    const ww=c.measureText(w).width;
+    if(lw+ww>maxW&&lw>0&&w.trim()){lines.push([]);lw=0}
+    if(!w.trim()&&lw===0)return;
+    lines[lines.length-1].push({t:w,c:r.c,w:ww});lw+=ww}));
+  if(draw)lines.forEach((ln,i)=>{
+    const tot=ln.reduce((a,b)=>a+b.w,0);
+    let cx=align==='center'?x-tot/2:x;
+    ln.forEach(t=>{c.fillStyle=t.c;c.fillText(t.t,cx,y+i*lh);cx+=t.w})});
+  return lines.length*lh;
+}
+const measure=(c,rs,x,y,mw,lh,f)=>drawRuns(c,rs,x,y,mw,lh,f,'left',false);
+
+function logo(c,x,y,s,mono){
+  c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=2.4;
+  c.beginPath();c.arc(12,20,8,0,7);c.strokeStyle=mono||B.cyan;c.stroke();
+  c.beginPath();c.arc(28,20,8,0,7);c.strokeStyle=mono||B.gold;c.stroke();
+  c.beginPath();c.moveTo(19.6,20);c.lineTo(20.4,20);c.strokeStyle=mono||B.ice;c.stroke();c.restore();
+}
+
+function renderSlide(cv,slide,idx,deck){
+  const W=FMT.w,H=FMT.h,c=cv.getContext('2d');
+  cv.width=W;cv.height=H;
+  const A=deck.accent, P=W*0.093, tall=H>1200;
+
+  /* background */
+  const g=c.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#0b1120');g.addColorStop(.55,B.deep);g.addColorStop(1,B.void);
+  c.fillStyle=g;c.fillRect(0,0,W,H);
+  const rg=c.createRadialGradient(W*.78,H*.14,0,W*.78,H*.14,W*.85);
+  rg.addColorStop(0,A+'26');rg.addColorStop(1,'transparent');
+  c.fillStyle=rg;c.fillRect(0,0,W,H);
+  /* lens rings motif */
+  c.save();c.globalAlpha=.16;c.strokeStyle=A;c.lineWidth=2;
+  c.beginPath();c.arc(W*.88,H*.1,W*.30,0,7);c.stroke();
+  c.globalAlpha=.10;c.beginPath();c.arc(W*.88,H*.1,W*.42,0,7);c.stroke();
+  c.setLineDash([10,14]);c.globalAlpha=.13;c.beginPath();c.arc(W*.10,H*.93,W*.26,0,7);c.stroke();c.restore();
+
+  /* top brand bar */
+  logo(c,P,P-14,1.5);
+  c.font='600 27px Outfit,sans-serif';c.fillStyle=B.ice;c.textBaseline='alphabetic';
+  c.letterSpacing&&(c.letterSpacing='4px');
+  c.fillText('CITY OPTICALS',P+82,P+14);
+  c.letterSpacing&&(c.letterSpacing='0px');
+  c.font='500 23px Outfit,sans-serif';c.fillStyle=B.dim;c.textAlign='right';
+  c.fillText(deck.cat.toUpperCase(),W-P,P+14);c.textAlign='left';
+  c.strokeStyle='rgba(140,170,220,.16)';c.lineWidth=1.5;
+  c.beginPath();c.moveTo(P,P+44);c.lineTo(W-P,P+44);c.stroke();
+
+  const mw=W-P*2, top=P+44, bot=H-P-70, availH=bot-top;
+
+  if(slide.type==='cover'){
+    const kf='600 26px Outfit,sans-serif', tf=`500 ${tall?92:82}px Fraunces,Georgia,serif`, sf='300 34px Outfit,sans-serif';
+    const tR=runs(slide.t,B.ice,A), sR=runs(slide.sub,B.mist,A);
+    const tH=measure(c,tR,P,0,mw,tall?104:94,tf), sH=measure(c,sR,P,0,mw*.9,48,sf);
+    let y=top+(availH-(tH+sH+120))/2+70;
+    c.font=kf;c.fillStyle=A;c.letterSpacing&&(c.letterSpacing='5px');
+    c.fillText(deck.title.toUpperCase(),P,y-46);c.letterSpacing&&(c.letterSpacing='0px');
+    drawRuns(c,tR,P,y+40,mw,tall?104:94,tf,'left',true);
+    drawRuns(c,sR,P,y+tH+96,mw*.9,48,sf,'left',true);
+  }
+
+  if(slide.type==='step'){
+    const hf=`500 ${tall?64:56}px Fraunces,Georgia,serif`, bf='300 36px Outfit,sans-serif';
+    const hR=runs(slide.h,B.ice,A), bR=runs(slide.b,B.mist,A);
+    const hH=measure(c,hR,P,0,mw,tall?74:66,hf), bH=measure(c,bR,P,0,mw,54,bf);
+    const nH=slide.n?150:0;
+    let y=top+(availH-(nH+hH+bH+70))/2+60;
+    if(slide.n){c.font='500 122px Fraunces,Georgia,serif';c.fillStyle=A;c.globalAlpha=.9;
+      c.fillText(slide.n,P,y);c.globalAlpha=1;y+=34}
+    drawRuns(c,hR,P,y+50,mw,tall?74:66,hf,'left',true);
+    y+=hH+50;
+    c.fillStyle=A;rr(c,P,y+22,64,4,2);c.fill();
+    drawRuns(c,bR,P,y+108,mw,54,bf,'left',true);
+  }
+
+  if(slide.type==='quote'){
+    const qf=`500 ${tall?86:76}px Fraunces,Georgia,serif`;
+    const qR=runs(slide.q,B.ice,A);
+    const qH=measure(c,qR,W/2,0,mw*.94,tall?100:90,qf);
+    let y=top+(availH-qH)/2+56;
+    c.font='500 150px Fraunces,Georgia,serif';c.fillStyle=A;c.globalAlpha=.28;
+    c.textAlign='center';c.fillText('“',W/2,y-30);c.globalAlpha=1;
+    drawRuns(c,qR,W/2,y+56,mw*.94,tall?100:90,qf,'center',true);
+    if(slide.by){c.font='400 30px Outfit,sans-serif';c.fillStyle=B.dim;
+      c.fillText(slide.by,W/2,y+qH+112)}
+    c.textAlign='left';
+  }
+
+  if(slide.type==='cta'){
+    let y=top+availH*0.30;
+    c.textAlign='center';
+    logo(c,W/2-40,y-120,2.6);
+    c.font=`500 ${tall?76:66}px Fraunces,Georgia,serif`;c.fillStyle=B.ice;
+    c.fillText('Book a free eye test',W/2,y+66);
+    c.font='300 34px Outfit,sans-serif';c.fillStyle=B.mist;
+    c.fillText('Free with every pair of glasses',W/2,y+124);
+    /* WhatsApp pill */
+    const pw=520,ph=94,px=W/2-pw/2,py=y+180;
+    c.fillStyle='#25d366';rr(c,px,py,pw,ph,ph/2);c.fill();
+    c.font='600 36px Outfit,sans-serif';c.fillStyle='#03240f';
+    c.fillText('WhatsApp  '+PHONE,W/2,py+60);
+    c.font='400 30px Outfit,sans-serif';c.fillStyle=B.dim;
+    c.fillText(ADDR,W/2,py+ph+72);
+    c.fillText('Open 7 days · 10am – 10pm',W/2,py+ph+118);
+    c.textAlign='left';
+  }
+
+  /* footer */
+  c.font='500 24px Outfit,sans-serif';c.fillStyle=B.dim;
+  c.fillText(HANDLE,P,H-P+6);
+  const total=deck.slides.length;
+  if(slide.type!=='cta'){
+    c.textAlign='right';c.fillStyle=A;c.font='600 24px Outfit,sans-serif';
+    c.fillText(idx===0?'SWIPE  →':`${idx+1} / ${total}`,W-P,H-P+6);c.textAlign='left';
+  }
+  /* dots */
+  const dw=14,gap=10,tw=total*dw+(total-1)*gap;
+  for(let i=0;i<total;i++){c.fillStyle=i===idx?A:'rgba(140,170,220,.28)';
+    rr(c,W/2-tw/2+i*(dw+gap),H-P-4,dw,6,3);c.fill()}
+}
+
+/* ═══════════ UI ═══════════ */
+const $=id=>document.getElementById(id);
+function buildList(){
+  $('clist').innerHTML=DECKS.map(d=>`<div class="citem${d.id===CUR.id?' on':''}" data-id="${d.id}">
+    <span>${d.cat}</span><b>${d.title}</b></div>`).join('');
+  $('clist').querySelectorAll('.citem').forEach(el=>el.onclick=()=>{
+    CUR=DECKS.find(d=>d.id===el.dataset.id);buildList();render()});
+}
+function render(){
+  $('deckTitle').textContent=CUR.title;
+  if(MODE==='carousel'){
+    $('slides').style.display='grid';$('script').style.display='none';$('hint').style.display='block';
+    $('slides').innerHTML='';
+    CUR.slides.forEach((s,i)=>{
+      const d=document.createElement('div');d.className='sw';
+      const cv=document.createElement('canvas');d.appendChild(cv);
+      const m=document.createElement('div');m.className='meta';
+      m.innerHTML=`<span>${String(i+1).padStart(2,'0')} · ${s.type.toUpperCase()}</span><button>PNG ↓</button>`;
+      d.appendChild(m);$('slides').appendChild(d);
+      renderSlide(cv,s,i,CUR);
+      const dl=()=>save(cv,`${CUR.id}-${String(i+1).padStart(2,'0')}`);
+      m.querySelector('button').onclick=dl;cv.onclick=dl;
+    });
+  }else{
+    $('slides').style.display='none';$('hint').style.display='none';$('script').style.display='block';
+    const s=SCRIPTS[CUR.id];
+    $('script').innerHTML=`
+    <div class="sblock"><h3>Hook — first 1.5 seconds</h3><p class="big">${s.hook}</p></div>
+    <div class="sblock"><h3>Shot list</h3><ol>${s.shots.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+    <div class="sblock"><h3>Voiceover — Kannada</h3><p class="kn">${s.vo}</p>
+      <p style="margin-top:10px;font-size:.86rem;color:var(--dim)">EN: ${s.voEn}</p></div>
+    <div class="sblock"><h3>Caption <button class="copy" data-c="cap">Copy</button></h3>
+      <p style="white-space:pre-wrap">${s.cap}</p></div>
+    <div class="sblock"><h3>Hashtags <button class="copy" data-c="tag">Copy</button></h3>
+      <div class="tagbox">${HASH.map(h=>`<span>${h}</span>`).join('')}</div></div>
+    <div class="sblock"><h3>Post it here</h3><p>WhatsApp Status → Instagram Reel → YouTube Short → Google Business Profile. Same vertical file, four placements. Pair the Reel with this deck's carousel on the same day.</p></div>`;
+    $('script').querySelectorAll('.copy').forEach(b=>b.onclick=()=>{
+      navigator.clipboard.writeText(b.dataset.c==='cap'?s.cap:HASH.join(' '));
+      b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1400)});
+  }
+}
+function save(cv,name){cv.toBlob(b=>{const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download=name+`-${FMT.w}x${FMT.h}.png`;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png')}
+
+$('fmt').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  $('fmt').querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  FMT={w:+b.dataset.w,h:+b.dataset.h};render()};
+$('dlAll').onclick=()=>{const cvs=$('slides').querySelectorAll('canvas');
+  cvs.forEach((cv,i)=>setTimeout(()=>save(cv,`${CUR.id}-${String(i+1).padStart(2,'0')}`),i*450))};
+$('tabC').onclick=()=>{MODE='carousel';$('tabC').classList.add('on');$('tabR').classList.remove('on');render()};
+$('tabR').onclick=()=>{MODE='script';$('tabR').classList.add('on');$('tabC').classList.remove('on');render()};
+
+buildList();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(render,60));
+</script>
+</body>
+</html>
