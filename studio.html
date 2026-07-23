@@ -80,6 +80,7 @@ main{flex:1;padding:28px 34px;overflow-y:auto;height:100vh}
     <button id="tabC" class="on">Carousels</button>
     <button id="tabR">Reel Scripts</button>
     <button id="tabM">Member Card</button>
+    <button id="tabA">Certificate</button>
   </div>
   <div class="clist" id="clist"></div>
 </aside>
@@ -98,6 +99,7 @@ main{flex:1;padding:28px 34px;overflow-y:auto;height:100vh}
   <div class="slides" id="slides"></div>
   <div class="script" id="script" style="display:none"></div>
   <div id="member" style="display:none"></div>
+  <div id="cert" style="display:none"></div>
 </main>
 
 <script>
@@ -529,7 +531,8 @@ function buildList(){
 }
 function render(){
   if(MODE==='member'){memberUI();return}
-  $('member').style.display='none';$('fmt').style.display='flex';$('dlAll').style.display='inline-flex';
+  if(MODE==='cert'){certUI();return}
+  $('member').style.display='none';$('cert').style.display='none';$('fmt').style.display='flex';$('dlAll').style.display='inline-flex';
   $('deckTitle').textContent=CUR.title;
   if(MODE==='carousel'){
     $('slides').style.display='grid';$('script').style.display='none';$('hint').style.display='block';
@@ -574,7 +577,8 @@ $('dlAll').onclick=()=>{const cvs=$('slides').querySelectorAll('canvas');
 $('tabC').onclick=()=>{MODE='carousel';setTabs();render()};
 $('tabR').onclick=()=>{MODE='script';setTabs();render()};
 $('tabM').onclick=()=>{MODE='member';setTabs();render()};
-function setTabs(){[['tabC','carousel'],['tabR','script'],['tabM','member']].forEach(([id,m])=>
+$('tabA').onclick=()=>{MODE='cert';setTabs();render()};
+function setTabs(){[['tabC','carousel'],['tabR','script'],['tabM','member'],['tabA','cert']].forEach(([id,m])=>
   $(id).classList.toggle('on',MODE===m))}
 
 /* ═══════════ MEMBER CARD ═══════════ */
@@ -585,7 +589,7 @@ const TIERS={
 function memberUI(){
   $('deckTitle').textContent='Member Card Generator';
   $('slides').style.display='none';$('script').style.display='none';$('hint').style.display='none';
-  $('fmt').style.display='none';$('dlAll').style.display='none';
+  $('fmt').style.display='none';$('dlAll').style.display='none';$('cert').style.display='none';
   const m=$('member');m.style.display='block';
   if(!m.dataset.built){
     m.innerHTML=`
@@ -667,6 +671,116 @@ function drawMember(){
 
   c.textAlign='right';c.font='400 14px Outfit,sans-serif';c.fillStyle='#5a6d8f';
   c.fillText('wa.me/919449060045',W-P,H-P+8);
+  c.textAlign='left';
+}
+
+/* ═══════════ CERTIFICATE OF AUTHENTICITY ═══════════ */
+function certUI(){
+  $('deckTitle').textContent='Certificate of Authenticity';
+  $('slides').style.display='none';$('script').style.display='none';$('hint').style.display='none';
+  $('fmt').style.display='none';$('dlAll').style.display='none';$('member').style.display='none';
+  const m=$('cert');m.style.display='block';
+  if(!m.dataset.built){
+    m.innerHTML=`
+    <p class="hint" style="display:block">Fill in a premium-lens purchase and generate a signed Certificate of Authenticity — print it, or send the PNG on WhatsApp with the order. It's proof the customer got genuine Crizal / Varilux / ZEISS, not a counterfeit — something fake-sellers can't offer.</p>
+    <div class="mform" style="grid-template-columns:repeat(2,1fr)">
+      <label>Customer name <input id="cName" value="Rahul Deshpande" maxlength="30"></label>
+      <label>Certificate no. <input id="cNo" value="CO-A-20260" maxlength="16"></label>
+      <label>Lens brand / house
+        <select id="cBrand"><option>ZEISS</option><option>Crizal (Essilor)</option><option>Varilux (Essilor)</option><option>Crizal + Varilux</option></select>
+      </label>
+      <label>Lens / product <input id="cModel" value="DuraVision Platinum UV 1.60" maxlength="34"></label>
+      <label>Coating / options <input id="cCoat" value="Anti-reflective · Full UV · Hard coat" maxlength="40"></label>
+      <label>Date of issue <input id="cDate" value="23 July 2026" maxlength="18"></label>
+      <label>Fitted / verified by <input id="cBy" value="City Opticals Optometrist" maxlength="30"></label>
+      <label>Warranty <input id="cWarr" value="1-year manufacturer + free lifetime servicing" maxlength="46"></label>
+    </div>
+    <div class="mcard-wrap">
+      <canvas id="cCanvas"></canvas>
+      <div class="mside">
+        <button class="btn pri" id="cDownload">Download certificate PNG</button>
+        <p>Renders at 1414×1000px (A-series ratio) — sharp enough to print on good paper and hand over, or send as-is on WhatsApp.</p>
+        <p><b style="color:var(--ice)">Why this matters:</b> premium-lens counterfeiting is common in India. A signed certificate is a genuine trust signal a fake-seller structurally can't match.</p>
+      </div>
+    </div>`;
+    m.dataset.built='1';
+    ['cName','cNo','cBrand','cModel','cCoat','cDate','cBy','cWarr'].forEach(id=>$(id).addEventListener('input',drawCert));
+    $('cDownload').onclick=()=>save($('cCanvas'),'certificate-'+$('cNo').value.trim().replace(/[^a-z0-9]/gi,'').toLowerCase());
+    drawCert();
+  } else drawCert();
+}
+function drawCert(){
+  const cv=$('cCanvas'),c=cv.getContext('2d'),W=1414,H=1000;
+  cv.width=W;cv.height=H;
+  // parchment-dark background
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0c1322');g.addColorStop(1,'#070b14');
+  c.fillStyle=g;c.fillRect(0,0,W,H);
+  const rg=c.createRadialGradient(W/2,H*.32,0,W/2,H*.32,W*.6);
+  rg.addColorStop(0,'rgba(232,192,122,.09)');rg.addColorStop(1,'transparent');c.fillStyle=rg;c.fillRect(0,0,W,H);
+  // gold double border
+  c.strokeStyle='rgba(232,192,122,.55)';c.lineWidth=2;c.strokeRect(38,38,W-76,H-76);
+  c.strokeStyle='rgba(232,192,122,.25)';c.lineWidth=1;c.strokeRect(50,50,W-100,H-100);
+  // corner flourishes
+  c.strokeStyle='rgba(232,192,122,.6)';c.lineWidth=2;
+  [[50,50,1,1],[W-50,50,-1,1],[50,H-50,1,-1],[W-50,H-50,-1,-1]].forEach(([x,y,sx,sy])=>{
+    c.beginPath();c.moveTo(x+28*sx,y);c.lineTo(x+64*sx,y);c.moveTo(x,y+28*sy);c.lineTo(x,y+64*sy);c.stroke();});
+
+  const cx=W/2;c.textAlign='center';
+  // logo
+  c.lineWidth=3;
+  c.beginPath();c.arc(cx-14,100,13,0,7);c.strokeStyle='#5eead4';c.stroke();
+  c.beginPath();c.arc(cx+14,100,13,0,7);c.strokeStyle='#e8c07a';c.stroke();
+  c.font='600 30px Outfit,sans-serif';c.fillStyle='#eaf2ff';c.textBaseline='alphabetic';
+  c.letterSpacing&&(c.letterSpacing='6px');c.fillText('CITY OPTICALS',cx,158);c.letterSpacing&&(c.letterSpacing='0px');
+  c.font='400 16px Outfit,sans-serif';c.fillStyle='#8fa3c4';
+  c.fillText('KALABURAGI · SINCE 2010',cx,184);
+
+  c.font='500 52px Fraunces,Georgia,serif';c.fillStyle='#e8c07a';
+  c.fillText('Certificate of Authenticity',cx,262);
+  c.strokeStyle='rgba(232,192,122,.4)';c.lineWidth=1.4;
+  c.beginPath();c.moveTo(cx-180,286);c.lineTo(cx+180,286);c.stroke();
+
+  c.font='300 21px Outfit,sans-serif';c.fillStyle='#9fb3cf';
+  c.fillText('This certifies that the premium lenses supplied to',cx,336);
+  c.font='500 44px Fraunces,Georgia,serif';c.fillStyle='#eaf2ff';
+  c.fillText($('cName').value||'Customer Name',cx,390);
+  c.font='300 21px Outfit,sans-serif';c.fillStyle='#9fb3cf';
+  c.fillText('are genuine, brand-new, and fitted to prescription by City Opticals.',cx,430);
+
+  // detail grid
+  c.textAlign='left';
+  const rows=[['Lens house',$('cBrand').value],['Product',$('cModel').value],['Coating & options',$('cCoat').value],['Warranty',$('cWarr').value]];
+  const gx=cx-440,gw=880;let gy=488;
+  c.strokeStyle='rgba(140,170,220,.16)';
+  rows.forEach(([k,v])=>{
+    c.font='400 15px Outfit,sans-serif';c.fillStyle='#5a6d8f';
+    c.fillText(k.toUpperCase(),gx,gy);
+    c.font='500 24px Outfit,sans-serif';c.fillStyle='#e8eef7';
+    c.textAlign='right';c.fillText(v||'—',gx+gw,gy);c.textAlign='left';
+    c.lineWidth=1;c.beginPath();c.moveTo(gx,gy+18);c.lineTo(gx+gw,gy+18);c.stroke();
+    gy+=64;
+  });
+
+  // seal (right) + signature (left)
+  const sy=H-150;
+  // wax-style seal
+  c.beginPath();c.arc(W-230,sy,58,0,7);c.fillStyle='rgba(232,192,122,.12)';c.fill();
+  c.lineWidth=2;c.strokeStyle='rgba(232,192,122,.6)';c.stroke();
+  c.beginPath();c.arc(W-230,sy,46,0,7);c.setLineDash([4,5]);c.stroke();c.setLineDash([]);
+  c.textAlign='center';c.font='600 13px Outfit,sans-serif';c.fillStyle='#e8c07a';
+  c.fillText('GENUINE',W-230,sy-4);c.fillText('PRODUCT',W-230,sy+14);
+
+  c.textAlign='left';
+  c.font='italic 500 30px Fraunces,Georgia,serif';c.fillStyle='#cfdcec';
+  c.fillText($('cBy').value||'City Opticals',110,sy-6);
+  c.strokeStyle='rgba(140,170,220,.35)';c.lineWidth=1;
+  c.beginPath();c.moveTo(110,sy+8);c.lineTo(430,sy+8);c.stroke();
+  c.font='400 15px Outfit,sans-serif';c.fillStyle='#5a6d8f';
+  c.fillText('Authorised signatory',110,sy+30);
+
+  // footer band
+  c.textAlign='center';c.font='400 15px Outfit,sans-serif';c.fillStyle='#5a6d8f';
+  c.fillText(`Certificate No. ${$('cNo').value||'—'}  ·  Issued ${$('cDate').value||'—'}  ·  Verify at +91 94490 60045`,cx,H-70);
   c.textAlign='left';
 }
 
