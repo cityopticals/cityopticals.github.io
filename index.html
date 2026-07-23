@@ -6,6 +6,12 @@
 <title>City Opticals — The Science of Seeing | Kalaburagi</title>
 <meta name="description" content="An immersive guide to lenses, coatings and frames. ZEISS · Crizal · Ray-Ban · Oakley. City Opticals, Kalaburagi — where eye care meets craft."/>
 <meta name="theme-color" content="#05070d"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='12' cy='20' r='8' fill='none' stroke='%235eead4' stroke-width='3.5'/%3E%3Ccircle cx='28' cy='20' r='8' fill='none' stroke='%23e8c07a' stroke-width='3.5'/%3E%3C/svg%3E"/>
+<meta property="og:title" content="City Opticals — The Science of Seeing"/>
+<meta property="og:description" content="An immersive guide to lenses, coatings and frames. ZEISS · Crizal · Ray-Ban · Oakley. Kalaburagi."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://cityopticals.github.io/"/>
+<meta name="twitter:card" content="summary"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
@@ -60,6 +66,21 @@ nav#nav.solid{background:rgba(5,7,13,.82);backdrop-filter:blur(18px);border-bott
 .nav-l a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--cyan);transition:.35s var(--ease)}
 .nav-l a:hover{color:var(--ice)}.nav-l a:hover::after{width:100%}
 @media(max-width:900px){.nav-l{display:none}}
+.burger{display:none;background:none;border:0;color:var(--ice);padding:8px;margin-left:4px}
+@media(max-width:900px){.burger{display:block}}
+.mmenu{position:fixed;inset:0;z-index:95;background:rgba(5,7,13,.97);backdrop-filter:blur(22px);
+  display:flex;flex-direction:column;justify-content:center;padding:48px 40px;gap:2px;
+  opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.mmenu.open{opacity:1;pointer-events:auto}
+.mmenu a{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,6vw,2.1rem);padding:9px 0;color:var(--ice);
+  display:flex;align-items:baseline;gap:16px;transform:translateY(14px);opacity:0;transition:.45s var(--ease)}
+.mmenu.open a{transform:none;opacity:1}
+.mmenu a i{font-family:var(--sans);font-style:normal;font-size:.7rem;letter-spacing:.2em;color:var(--dim)}
+.mmenu a:active,.mmenu a:hover{color:var(--cyan)}
+.mmenu .mm-close{position:absolute;top:20px;right:24px;background:none;border:1px solid var(--line-2);
+  color:var(--mist);border-radius:99px;padding:10px 18px;font:600 .85rem var(--sans)}
+.mmenu .mm-cta{margin-top:26px;transform:translateY(14px);opacity:0;transition:.45s .2s var(--ease)}
+.mmenu.open .mm-cta{transform:none;opacity:1}
 .btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;padding:14px 28px;border-radius:99px;border:1px solid transparent;transition:.35s var(--ease);position:relative;overflow:hidden}
 .btn-wa{background:var(--wa);color:#03240f}
 .btn-wa:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 40px rgba(37,211,102,.35)}
@@ -319,20 +340,36 @@ footer a.fl:hover{color:var(--cyan);transform:translateX(4px)}
   </a>
   <div class="nav-l">
     <a href="#anatomy">Lens Science</a>
-    <a href="#houses">Coatings</a>
-    <a href="#designs">Designs</a>
     <a href="#lightlab">Light Lab</a>
     <a href="#frames">Frame Finder</a>
-    <a href="#contacts">Contacts</a>
     <a href="/lenses.html" style="color:var(--cyan)">Lens Explorer</a>
     <a href="/insider.html" style="color:var(--gold)">Insider ★</a>
     <a href="/learn/">Learn</a>
   </div>
-  <a class="btn btn-wa sm" href="https://wa.me/919449060045?text=Hi%20City%20Opticals%2C%20I%27d%20like%20to%20book%20an%20eye%20test." target="_blank" rel="noopener">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.06L2 22l5.06-1.33A10 10 0 1 0 12 2z"/></svg>
-    Book Eye Test
-  </a>
+  <div style="display:flex;align-items:center">
+    <a class="btn btn-wa sm" href="https://wa.me/919449060045?text=Hi%20City%20Opticals%2C%20I%27d%20like%20to%20book%20an%20eye%20test." target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.06L2 22l5.06-1.33A10 10 0 1 0 12 2z"/></svg>
+      Book Eye Test
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
 </nav>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <button class="mm-close" id="mmClose">Close ✕</button>
+  <a href="#anatomy"><i>01</i>Lens Science</a>
+  <a href="#houses"><i>03</i>Coating Houses</a>
+  <a href="#thickness"><i>04</i>Thickness Lab</a>
+  <a href="#designs"><i>05</i>Lens Designs</a>
+  <a href="#lightlab"><i>06</i>Light Lab</a>
+  <a href="#frames"><i>07</i>Frame Finder</a>
+  <a href="/lenses.html" style="color:var(--cyan)"><i>→</i>Lens Explorer</a>
+  <a href="/insider.html" style="color:var(--gold)"><i>★</i>Insider Club</a>
+  <a href="/learn/"><i>→</i>Learn Library</a>
+  <a class="btn btn-wa mm-cta" style="align-self:flex-start" href="https://wa.me/919449060045?text=Hi%20City%20Opticals%2C%20I%27d%20like%20to%20book%20an%20eye%20test." target="_blank" rel="noopener">Book Eye Test</a>
+</div>
 
 <!-- ═══════════ HERO ═══════════ -->
 <section id="hero">
@@ -781,6 +818,15 @@ footer a.fl:hover{color:var(--cyan);transform:translateX(4px)}
 </a>
 
 <script>
+/* ── mobile menu ── */
+const mmenu=document.getElementById('mmenu'),burger=document.getElementById('burger');
+function mm(open){mmenu.classList.toggle('open',open);mmenu.setAttribute('aria-hidden',!open);
+  burger.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':''}
+burger.onclick=()=>mm(true);
+document.getElementById('mmClose').onclick=()=>mm(false);
+mmenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')mm(false)});
+
 /* ── scroll progress + nav ── */
 const prog=document.getElementById('progress'),nav=document.getElementById('nav');
 addEventListener('scroll',()=>{

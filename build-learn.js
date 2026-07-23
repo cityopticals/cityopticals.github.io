@@ -480,8 +480,16 @@ footer{border-top:1px solid var(--line);background:var(--deep);padding:48px 0 30
 .f-in b{color:var(--ice);display:block;margin-bottom:8px;font-size:.95rem}
 .fab{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#03240f;box-shadow:0 12px 32px rgba(37,211,102,.42);transition:.25s}
 .fab:hover{transform:scale(1.09)}
+@media(max-width:640px){
+  .hide-s{display:none}
+  .nav-r{gap:14px}
+  .nav-r a{font-size:.84rem}
+  .nav-r .btn{padding:9px 14px;font-size:.8rem}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 `;
+
+const FAVICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='12' cy='20' r='8' fill='none' stroke='%235eead4' stroke-width='3.5'/%3E%3Ccircle cx='28' cy='20' r='8' fill='none' stroke='%23e8c07a' stroke-width='3.5'/%3E%3C/svg%3E"/>`;
 
 const LOGO = `<svg width="28" height="28" viewBox="0 0 40 40" fill="none"><circle cx="12" cy="20" r="8" stroke="#5eead4" stroke-width="2.3"/><circle cx="28" cy="20" r="8" stroke="#e8c07a" stroke-width="2.3"/><path d="M20.3 20h-.6" stroke="#eaf2ff" stroke-width="2.3"/></svg>`;
 const WAICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.06L2 22l5.06-1.33A10 10 0 1 0 12 2z"/></svg>`;
@@ -500,6 +508,8 @@ const head = (title, desc, canonical, extraLd) => `<!DOCTYPE html>
 <meta property="og:url" content="${canonical}"/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="City Opticals"/>
+<meta name="twitter:card" content="summary"/>
+${FAVICON}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css"/>
@@ -509,9 +519,9 @@ ${extraLd || ''}
 <nav><div class="nav-in">
   <a href="/" class="logo">${LOGO} CITY OPTICALS</a>
   <div class="nav-r">
-    <a href="/lenses.html">Lens Explorer</a>
+    <a href="/lenses.html" class="hide-s">Lens Explorer</a>
     <a href="/learn/">Learn</a>
-    <a href="/#frames">Frame Finder</a>
+    <a href="/#frames" class="hide-s">Frame Finder</a>
     <a href="/#visit" class="hide-s">Visit</a>
     <a class="btn btn-wa" href="${WA}" target="_blank" rel="noopener">${WAICON} Book Eye Test</a>
   </div>
@@ -521,7 +531,7 @@ const foot = () => `
 <footer><div class="f-in">
   <div><b>City Opticals</b>${ADDR}</div>
   <div><b>Reach us</b><a href="tel:+919449060045">${PHONE}</a> · <a href="${WA}" target="_blank" rel="noopener">WhatsApp</a><br>Open 7 days · 10am – 10pm</div>
-  <div><b>More</b><a href="/">Main site</a> · <a href="/learn/">All articles</a></div>
+  <div><b>More</b><a href="/">Main site</a> · <a href="/lenses.html">Lens Explorer</a> · <a href="/insider.html">Insider Club</a> · <a href="/learn/">All articles</a></div>
 </div></footer>
 <a class="fab" href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp">${WAICON}</a>
 </body></html>`;
