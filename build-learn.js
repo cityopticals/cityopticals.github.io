@@ -509,6 +509,7 @@ ${extraLd || ''}
 <nav><div class="nav-in">
   <a href="/" class="logo">${LOGO} CITY OPTICALS</a>
   <div class="nav-r">
+    <a href="/lenses.html">Lens Explorer</a>
     <a href="/learn/">Learn</a>
     <a href="/#frames">Frame Finder</a>
     <a href="/#visit" class="hide-s">Visit</a>
@@ -625,7 +626,7 @@ fs.writeFileSync(path.join(out, 'index.html'), indexPage(ARTICLES));
 ARTICLES.forEach(a => fs.writeFileSync(path.join(out, a.slug + '.html'), articlePage(a, ARTICLES)));
 
 /* sitemap + robots for SEO */
-const urls = [`${SITE}/`, `${SITE}/insider.html`, `${SITE}/learn/`, ...ARTICLES.map(a => `${SITE}/learn/${a.slug}.html`)];
+const urls = [`${SITE}/`, `${SITE}/insider.html`, `${SITE}/lenses.html`, `${SITE}/learn/`, ...ARTICLES.map(a => `${SITE}/learn/${a.slug}.html`)];
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n') + `\n</urlset>`);
