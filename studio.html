@@ -56,6 +56,15 @@ main{flex:1;padding:28px 34px;overflow-y:auto;height:100vh}
 .copy{float:right;background:none;border:1px solid var(--line2);color:var(--mist);border-radius:8px;padding:5px 11px;font:600 .7rem var(--sans);cursor:pointer}
 .copy:hover{border-color:var(--cyan);color:var(--cyan)}
 @media(max-width:860px){body{flex-direction:column}aside{width:100%;flex:none;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}main{padding:22px 18px;height:auto}}
+/* member card */
+.mform{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:640px;margin-bottom:28px}
+.mform label{display:flex;flex-direction:column;gap:7px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.mform input,.mform select{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;color:var(--ice);font:500 .95rem var(--sans)}
+.mform input:focus,.mform select:focus{outline:none;border-color:var(--cyan)}
+.mcard-wrap{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.mcard-wrap canvas{border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.5);max-width:420px;width:100%}
+.mside{display:flex;flex-direction:column;gap:14px;max-width:300px}
+.mside p{color:var(--dim);font-size:.85rem;line-height:1.6}
 </style>
 </head>
 <body>
@@ -69,6 +78,7 @@ main{flex:1;padding:28px 34px;overflow-y:auto;height:100vh}
   <div class="tabs">
     <button id="tabC" class="on">Carousels</button>
     <button id="tabR">Reel Scripts</button>
+    <button id="tabM">Member Card</button>
   </div>
   <div class="clist" id="clist"></div>
 </aside>
@@ -86,6 +96,7 @@ main{flex:1;padding:28px 34px;overflow-y:auto;height:100vh}
   <p class="hint" id="hint">Slides render at full export resolution. Click any slide to download it as a PNG — post them in order as an Instagram carousel, or one at a time on WhatsApp Status.</p>
   <div class="slides" id="slides"></div>
   <div class="script" id="script" style="display:none"></div>
+  <div id="member" style="display:none"></div>
 </main>
 
 <script>
@@ -516,6 +527,8 @@ function buildList(){
     CUR=DECKS.find(d=>d.id===el.dataset.id);buildList();render()});
 }
 function render(){
+  if(MODE==='member'){memberUI();return}
+  $('member').style.display='none';$('fmt').style.display='flex';$('dlAll').style.display='inline-flex';
   $('deckTitle').textContent=CUR.title;
   if(MODE==='carousel'){
     $('slides').style.display='grid';$('script').style.display='none';$('hint').style.display='block';
@@ -557,8 +570,104 @@ $('fmt').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   FMT={w:+b.dataset.w,h:+b.dataset.h};render()};
 $('dlAll').onclick=()=>{const cvs=$('slides').querySelectorAll('canvas');
   cvs.forEach((cv,i)=>setTimeout(()=>save(cv,`${CUR.id}-${String(i+1).padStart(2,'0')}`),i*450))};
-$('tabC').onclick=()=>{MODE='carousel';$('tabC').classList.add('on');$('tabR').classList.remove('on');render()};
-$('tabR').onclick=()=>{MODE='script';$('tabR').classList.add('on');$('tabC').classList.remove('on');render()};
+$('tabC').onclick=()=>{MODE='carousel';setTabs();render()};
+$('tabR').onclick=()=>{MODE='script';setTabs();render()};
+$('tabM').onclick=()=>{MODE='member';setTabs();render()};
+function setTabs(){[['tabC','carousel'],['tabR','script'],['tabM','member']].forEach(([id,m])=>
+  $(id).classList.toggle('on',MODE===m))}
+
+/* ═══════════ MEMBER CARD ═══════════ */
+const TIERS={
+  standard:{label:'INSIDER',c1:'#5eead4',c2:'#8b9dff'},
+  gold:{label:'INSIDER GOLD',c1:'#e8c07a',c2:'#c9963f'},
+};
+function memberUI(){
+  $('deckTitle').textContent='Member Card Generator';
+  $('slides').style.display='none';$('script').style.display='none';$('hint').style.display='none';
+  $('fmt').style.display='none';$('dlAll').style.display='none';
+  const m=$('member');m.style.display='block';
+  if(!m.dataset.built){
+    m.innerHTML=`
+    <p class="hint" style="display:block">Type a customer's details, generate their City Opticals Insider card, then download it — they can save it straight to their phone, set it as a WhatsApp DP, or send it to the friend they're referring.</p>
+    <div class="mform">
+      <label>Member name <input id="mName" value="Priya Patil" maxlength="26"></label>
+      <label>Member since <input id="mSince" value="July 2026" maxlength="14"></label>
+      <label>Member ID <input id="mId" value="CO-1042" maxlength="12"></label>
+      <label>Tier
+        <select id="mTier"><option value="standard">Insider</option><option value="gold">Insider Gold</option></select>
+      </label>
+    </div>
+    <div class="mcard-wrap">
+      <canvas id="mCanvas"></canvas>
+      <div class="mside">
+        <button class="btn pri" id="mDownload">Download card PNG</button>
+        <p>Cards render at 1013×638px — standard card proportions, sharp enough to print if you ever want physical ones later.</p>
+        <p><b style="color:var(--ice)">Gold tier</b> is a nice touch for the 4th-Visit Reward milestone — hand them an upgraded card the day they hit it.</p>
+      </div>
+    </div>`;
+    m.dataset.built='1';
+    ['mName','mSince','mId','mTier'].forEach(id=>$(id).addEventListener('input',drawMember));
+    $('mDownload').onclick=()=>save($('mCanvas'),'insider-card-'+$('mName').value.trim().replace(/\s+/g,'-').toLowerCase());
+    drawMember();
+  }
+}
+function drawMember(){
+  const cv=$('mCanvas'),c=cv.getContext('2d'),W=1013,H=638;
+  cv.width=W;cv.height=H;
+  const tier=TIERS[$('mTier').value];
+  const g=c.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#0b1120');g.addColorStop(1,'#05070d');c.fillStyle=g;c.fillRect(0,0,W,H);
+  const rg=c.createRadialGradient(W*.85,H*.08,0,W*.85,H*.08,W*.7);
+  rg.addColorStop(0,tier.c1+'2e');rg.addColorStop(1,'transparent');c.fillStyle=rg;c.fillRect(0,0,W,H);
+  c.save();c.globalAlpha=.14;c.strokeStyle=tier.c1;c.lineWidth=2;
+  c.beginPath();c.arc(W*.9,H*.06,220,0,7);c.stroke();
+  c.beginPath();c.arc(W*.06,H*1.02,180,0,7);c.stroke();c.restore();
+
+  const P=56;
+  // logo mark
+  c.lineWidth=2.6;
+  c.beginPath();c.arc(P+12,P+18,10,0,7);c.strokeStyle=tier.c1;c.stroke();
+  c.beginPath();c.arc(P+34,P+18,10,0,7);c.strokeStyle=tier.c2;c.stroke();
+  c.beginPath();c.moveTo(P+22.8,P+18);c.lineTo(P+23.2,P+18);c.strokeStyle='#eaf2ff';c.stroke();
+  c.font='600 25px Outfit,sans-serif';c.fillStyle='#eaf2ff';c.textBaseline='alphabetic';
+  c.fillText('CITY OPTICALS',P+56,P+26);
+
+  c.textAlign='right';c.font='700 20px Outfit,sans-serif';c.fillStyle=tier.c1;
+  c.fillText(tier.label,W-P,P+14);
+  c.font='500 15px Outfit,sans-serif';c.fillStyle='#5a6d8f';
+  c.fillText('MEMBER',W-P,P+34);
+  c.textAlign='left';
+
+  c.strokeStyle='rgba(140,170,220,.18)';c.lineWidth=1.4;
+  c.beginPath();c.moveTo(P,P+64);c.lineTo(W-P,P+64);c.stroke();
+
+  c.font='300 15px Outfit,sans-serif';c.fillStyle='#8fa3c4';
+  c.fillText('MEMBER NAME',P,H*0.5-18);
+  c.font='500 46px Fraunces,Georgia,serif';c.fillStyle='#eaf2ff';
+  c.fillText($('mName').value||'Your Name',P,H*0.5+24);
+
+  const cols=[[P,'MEMBER ID',$('mId').value||'CO-0000'],[P+300,'MEMBER SINCE',$('mSince').value||'—']];
+  cols.forEach(([x,lab,val])=>{
+    c.font='300 13px Outfit,sans-serif';c.fillStyle='#5a6d8f';c.fillText(lab,x,H*0.5+62);
+    c.font='600 22px Outfit,sans-serif';c.fillStyle='#cfdcec';c.fillText(val,x,H*0.5+90);
+  });
+
+  // perk strip
+  const perks=['Refer & Earn ₹300','Birthday 20% off','Early Access','Free Annual Test'];
+  let px=P,py=H-96;
+  c.font='600 15px Outfit,sans-serif';
+  perks.forEach(t=>{
+    const tw=c.measureText(t).width,bw=tw+30;
+    c.strokeStyle=tier.c1+'55';c.lineWidth=1.3;
+    const r=17;c.beginPath();c.moveTo(px+r,py);c.arcTo(px+bw,py,px+bw,py+34,r);c.arcTo(px+bw,py+34,px,py+34,r);c.arcTo(px,py+34,px,py,r);c.arcTo(px,py,px+bw,py,r);c.closePath();c.stroke();
+    c.fillStyle='#cfdcec';c.fillText(t,px+15,py+23);
+    px+=bw+12;
+  });
+
+  c.textAlign='right';c.font='400 14px Outfit,sans-serif';c.fillStyle='#5a6d8f';
+  c.fillText('wa.me/919449060045',W-P,H-P+8);
+  c.textAlign='left';
+}
 
 buildList();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(render,60));
