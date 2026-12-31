@@ -539,7 +539,7 @@ const foot = () => `
 <footer><div class="f-in">
   <div><b>City Opticals</b>${ADDR}</div>
   <div><b>Reach us</b><a href="tel:+919449060045">${PHONE}</a> · <a href="${WA}" target="_blank" rel="noopener">WhatsApp</a><br>Open 7 days · 10am – 10pm</div>
-  <div><b>More</b><a href="/">Main site</a> · <a href="/lenses.html">Lens Explorer</a> · <a href="/insider.html">Insider Club</a> · <a href="/learn/">All articles</a></div>
+  <div><b>More</b><a href="/">Main site</a> · <a href="/lenses.html">Lens Explorer</a> · <a href="/insider.html">Insider Club</a> · <a href="/learn/">All articles</a> &middot; <a href="/privacy-policy.html">Privacy</a></div>
 </div></footer>
 <a class="fab" href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp">${WAICON}</a>
 </body></html>`;
