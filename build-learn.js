@@ -489,12 +489,12 @@ footer{border-top:1px solid var(--line);background:var(--deep);padding:48px 0 30
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 `;
 
-const FAVICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='12' cy='20' r='8' fill='none' stroke='%235eead4' stroke-width='3.5'/%3E%3Ccircle cx='28' cy='20' r='8' fill='none' stroke='%23e8c07a' stroke-width='3.5'/%3E%3C/svg%3E"/>`;
+const FAVICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='12' cy='20' r='8' fill='none' stroke='%235eead4' stroke-width='3.5'/%3E%3Ccircle cx='28' cy='20' r='8' fill='none' stroke='%23e8c07a' stroke-width='3.5'/%3E%3C/svg%3E"/><link rel="icon" type="image/png" href="/favicon.png"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/>`;
 
 const LOGO = `<svg width="28" height="28" viewBox="0 0 40 40" fill="none"><circle cx="12" cy="20" r="8" stroke="#5eead4" stroke-width="2.3"/><circle cx="28" cy="20" r="8" stroke="#e8c07a" stroke-width="2.3"/><path d="M20.3 20h-.6" stroke="#eaf2ff" stroke-width="2.3"/></svg>`;
 const WAICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.06L2 22l5.06-1.33A10 10 0 1 0 12 2z"/></svg>`;
 
-const head = (title, desc, canonical, extraLd) => `<!DOCTYPE html>
+const head = (title, desc, canonical, extraLd, ogType = 'article') => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
@@ -506,9 +506,17 @@ const head = (title, desc, canonical, extraLd) => `<!DOCTYPE html>
 <meta property="og:title" content="${title}"/>
 <meta property="og:description" content="${desc}"/>
 <meta property="og:url" content="${canonical}"/>
-<meta property="og:type" content="article"/>
+<meta property="og:type" content="${ogType}"/>
 <meta property="og:site_name" content="City Opticals"/>
-<meta name="twitter:card" content="summary"/>
+<meta property="og:locale" content="en_IN"/>
+<meta property="og:image" content="https://cityopticals.github.io/og-cover.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="City Opticals — Optician in Kalaburagi"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="${title}"/>
+<meta name="twitter:description" content="${desc}"/>
+<meta name="twitter:image" content="https://cityopticals.github.io/og-cover.png"/>
 ${FAVICON}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -557,15 +565,27 @@ function articlePage(a, all) {
   const ld = `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Article',
     headline: a.title, description: a.dek, mainEntityOfPage: url,
-    author: { '@type': 'Organization', name: 'City Opticals' },
-    publisher: { '@type': 'Organization', name: 'City Opticals' },
-    articleSection: a.cat
+    image: 'https://cityopticals.github.io/og-cover.png',
+    inLanguage: 'en-IN',
+    author: { '@type': 'Organization', name: 'City Opticals', url: SITE + '/' },
+    publisher: { '@type': 'Organization', name: 'City Opticals', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/favicon.png' } },
+    articleSection: a.cat,
+    isPartOf: { '@type': 'Blog', '@id': SITE + '/learn/#blog', name: 'City Opticals Learn' }
+  })}<\/script>` + `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Learn', item: SITE + '/learn/' },
+      { '@type': 'ListItem', position: 3, name: a.title, item: url }
+    ]
   })}<\/script>` + (a.faq && a.faq.length ? `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: a.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
   })}<\/script>` : '');
 
-  return head(`${a.title} | City Opticals Kalaburagi`, esc(a.dek), url, ld) + `
+  const t = `${a.title} | City Opticals`;
+  const seoTitle = t.length <= 60 ? t : a.title;
+  return head(esc(seoTitle), esc(a.dek), url, ld) + `
 <div class="wrap">
   <div class="crumb"><a href="/">Home</a> › <a href="/learn/">Learn</a> › ${a.cat}</div>
   <header class="post">
@@ -597,15 +617,24 @@ function articlePage(a, all) {
 function indexPage(all) {
   const cats = [...new Set(all.map(a => a.cat))];
   const ld = `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'Blog', name: 'City Opticals Learn',
-    description: 'Plain-language guides to lenses, coatings, frames and eye care.',
+    '@context': 'https://schema.org', '@type': 'Blog', '@id': SITE + '/learn/#blog',
+    name: 'City Opticals Learn',
+    description: 'Plain-language guides to lenses, coatings, frames and eye care, from City Opticals in Kalaburagi.',
     url: `${SITE}/learn/`,
+    inLanguage: 'en-IN',
+    publisher: { '@type': 'Organization', name: 'City Opticals', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/favicon.png' } },
     blogPost: all.map(a => ({ '@type': 'BlogPosting', headline: a.title, description: a.dek, url: `${SITE}/learn/${a.slug}.html` }))
+  })}<\/script>` + `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Learn', item: SITE + '/learn/' }
+    ]
   })}<\/script>`;
 
-  return head('Learn — Eye care & lens guides | City Opticals Kalaburagi',
+  return head('Eye care & lens guides | City Opticals Kalaburagi',
     'Plain-language guides to lenses, coatings, frames, contact lenses and eye health, from City Opticals in Kalaburagi.',
-    `${SITE}/learn/`, ld) + `
+    `${SITE}/learn/`, ld, 'website') + `
 <div class="wrap wide">
   <div class="hero-l">
     <h1>The <em>Learn</em> library</h1>
@@ -637,9 +666,10 @@ ARTICLES.forEach(a => fs.writeFileSync(path.join(out, a.slug + '.html'), article
 
 /* sitemap + robots for SEO */
 const urls = [`${SITE}/`, `${SITE}/insider.html`, `${SITE}/lenses.html`, `${SITE}/owners-guide.html`, `${SITE}/learn/`, ...ARTICLES.map(a => `${SITE}/learn/${a.slug}.html`)];
+const LASTMOD = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n') + `\n</urlset>`);
+  urls.map(u => `  <url><loc>${u}</loc><lastmod>${LASTMOD}</lastmod></url>`).join('\n') + `\n</urlset>`);
 fs.writeFileSync(path.join(__dirname, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 
 console.log(`✓ ${ARTICLES.length} articles + index written to /learn`);
